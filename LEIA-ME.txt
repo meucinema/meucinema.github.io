@@ -1,0 +1,12 @@
+MEU CINEMA V1.1 — CATÁLOGO CONECTADO
+
+Para publicar no GitHub Pages:
+1. Substitua o index.html da raiz do repositório por este arquivo.
+2. Faça commit na branch principal (main/principal).
+3. Aguarde o GitHub Pages atualizar.
+
+A pesquisa da página Explorar chama a Supabase Edge Function:
+/functions/v1/tmdb-search
+
+O token do TMDB continua guardado no segredo TMDB_READ_ACCESS_TOKEN do Supabase.
+A chave sb_publishable é pública e foi incluída no frontend para identificar o projeto.

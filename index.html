@@ -172,6 +172,56 @@
     .empty-state .empty-symbol svg { width: 30px; height: 30px; stroke-width: 1.3; }
     .empty-state h2 { margin: 0 0 8px; font-family: var(--display); font-size: 29px; font-weight: 400; }
     .empty-state p { max-width: 440px; margin: 0 0 19px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .catalog-status { margin: 16px 0 18px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .catalog-status:empty { display: none; }
+    .catalog-results { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 16px; margin-top: 16px; }
+    .catalog-card { min-width: 0; }
+    .catalog-poster-button { width: 100%; padding: 0; display: block; overflow: hidden; position: relative; aspect-ratio: 2 / 3; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-2); cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.10); transition: transform .22s ease, box-shadow .22s ease; }
+    .catalog-poster-button:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(0,0,0,.18); }
+    .catalog-poster { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .catalog-poster-fallback { width: 100%; height: 100%; display: grid; place-items: center; padding: 14px; color: var(--rose); background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--rose) 22%, var(--surface)), var(--surface-2) 72%); }
+    .catalog-poster-fallback svg { width: 34px; height: 34px; opacity: .8; }
+    .catalog-kind { position: absolute; left: 8px; top: 8px; padding: 5px 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; color: white; background: rgba(20,13,16,.78); font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(8px); }
+    .catalog-rating { position: absolute; right: 8px; bottom: 8px; padding: 5px 8px; display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; color: #fff; background: rgba(20,13,16,.82); font-size: 9px; font-weight: 800; backdrop-filter: blur(8px); }
+    .catalog-card h3 { margin: 10px 0 3px; color: var(--text); font-family: var(--body); font-size: 12px; font-weight: 800; line-height: 1.45; }
+    .catalog-card-meta { margin: 0; color: var(--muted); font-size: 9px; }
+    .catalog-card-overview { display: -webkit-box; margin: 7px 0 0; overflow: hidden; color: var(--text-soft); font-size: 9px; line-height: 1.6; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+    .catalog-pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 28px 0 8px; }
+    .catalog-pagination[hidden] { display: none; }
+    .catalog-page-label { color: var(--muted); font-size: 10px; }
+    .catalog-loading { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 170px; color: var(--muted); font-size: 11px; }
+    .catalog-spinner { width: 18px; height: 18px; border: 2px solid var(--line-strong); border-top-color: var(--wine-strong); border-radius: 50%; animation: catalogSpin .7s linear infinite; }
+    @keyframes catalogSpin { to { transform: rotate(360deg); } }
+    .catalog-empty { min-height: 220px; padding: 34px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px dashed var(--line-strong); border-radius: var(--radius-xl); background: color-mix(in srgb, var(--surface) 55%, transparent); }
+    .catalog-empty h2 { margin: 0 0 7px; font-family: var(--display); font-size: 26px; font-weight: 400; }
+    .catalog-empty p { max-width: 420px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .catalog-dialog { width: min(760px, calc(100% - 28px)); max-width: 760px; max-height: min(86vh, 820px); padding: 0; overflow: auto; border: 1px solid var(--line-strong); border-radius: 20px; color: var(--text); background: var(--surface); box-shadow: 0 28px 90px rgba(0,0,0,.38); }
+    .catalog-dialog::backdrop { background: rgba(9,7,8,.72); backdrop-filter: blur(5px); }
+    .catalog-dialog-inner { position: relative; }
+    .catalog-dialog-close { position: absolute; z-index: 2; top: 13px; right: 13px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; color: white; background: rgba(20,13,16,.72); cursor: pointer; }
+    .catalog-dialog-backdrop { min-height: 155px; position: relative; background: linear-gradient(0deg, var(--surface) 0%, rgba(0,0,0,.05) 100%), var(--surface-2); background-size: cover; background-position: center 30%; }
+    .catalog-dialog-content { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 22px; padding: 0 26px 26px; margin-top: -75px; position: relative; }
+    .catalog-dialog-poster { width: 150px; aspect-ratio: 2 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); box-shadow: 0 12px 30px rgba(0,0,0,.22); }
+    .catalog-dialog-text { padding-top: 78px; min-width: 0; }
+    .catalog-dialog-kicker { margin: 0 0 7px; color: var(--rose); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .catalog-dialog-title { margin: 0 0 8px; font-family: var(--display); font-size: clamp(27px, 5vw, 40px); line-height: 1.05; font-weight: 400; }
+    .catalog-dialog-meta { margin: 0 0 18px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .catalog-dialog-overview { margin: 0; color: var(--text-soft); font-size: 12px; line-height: 1.85; white-space: pre-line; }
+    .catalog-dialog-footer { padding: 0 26px 25px; color: var(--muted); font-size: 9px; }
+    @media (max-width: 1050px) { .catalog-results { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    @media (max-width: 760px) {
+      .catalog-results { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px 11px; }
+      .catalog-card h3 { font-size: 10px; }
+      .catalog-card-overview { font-size: 8px; -webkit-line-clamp: 2; }
+      .catalog-dialog-content { grid-template-columns: 104px minmax(0,1fr); gap: 14px; padding: 0 17px 19px; margin-top: -48px; }
+      .catalog-dialog-poster { width: 104px; border-radius: 9px; }
+      .catalog-dialog-text { padding-top: 51px; }
+      .catalog-dialog-title { font-size: 26px; }
+      .catalog-dialog-meta { margin-bottom: 11px; }
+      .catalog-dialog-overview { font-size: 10px; }
+      .catalog-dialog-footer { padding: 0 17px 18px; }
+    }
+    @media (max-width: 390px) { .catalog-results { grid-template-columns: repeat(2, minmax(0,1fr)); } }
     .subnav { display: flex; flex-wrap: wrap; gap: 7px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
     .subnav button { padding: 9px 13px; border: 0; border-radius: 999px; color: var(--muted); background: transparent; cursor: pointer; font-size: 10px; font-weight: 800; }
     .subnav button.active { color: var(--rose); background: color-mix(in srgb, var(--wine) 15%, var(--surface)); }
@@ -326,8 +376,19 @@
       <!-- EXPLORAR -->
       <section class="page" id="page-explorar" aria-labelledby="exploreTitle">
         <div class="page-heading"><div><p class="eyebrow">Encontre sua próxima história</p><h1 id="exploreTitle">Explorar</h1><p class="lead">Procure filmes e séries, descubra novos gêneros e encontre algo que combine com o seu momento.</p></div><div class="heading-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m16.7 16.7 4.1 4.1M11 7v4l2.8 1.8"/></svg></div></div>
-        <div class="toolbar"><label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="catalogSearch" type="search" placeholder="Buscar filmes, séries, atores ou diretores…" aria-label="Buscar no catálogo" /></label><button class="filter-chip active" type="button">Todos</button><button class="filter-chip" type="button">Filmes</button><button class="filter-chip" type="button">Séries</button></div>
-        <div class="empty-state"><div class="empty-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3zM3 8h18"/></svg></div><h2>Um catálogo inteiro pela frente.</h2><p>A estrutura de descoberta está pronta. Na próxima etapa, conectaremos o catálogo para carregar filmes, séries, pôsteres, sinopses e informações de elenco.</p><span class="eyebrow" style="margin:0">Catálogo ainda não conectado</span></div>
+        <div class="toolbar">
+          <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="catalogSearch" type="search" placeholder="Buscar filmes ou séries…" aria-label="Buscar filmes ou séries no catálogo" autocomplete="off" /></label>
+          <button class="filter-chip active" type="button" data-catalog-type="multi" aria-pressed="true">Todos</button>
+          <button class="filter-chip" type="button" data-catalog-type="movie" aria-pressed="false">Filmes</button>
+          <button class="filter-chip" type="button" data-catalog-type="tv" aria-pressed="false">Séries</button>
+        </div>
+        <p class="catalog-status" id="catalogStatus" role="status" aria-live="polite">Pesquise pelo nome de um filme ou série para encontrar pôsteres, sinopses e informações no catálogo.</p>
+        <div class="catalog-results" id="catalogResults" aria-live="polite"></div>
+        <div class="catalog-pagination" id="catalogPagination" hidden>
+          <button class="button secondary" type="button" id="catalogPrev">Anterior</button>
+          <span class="catalog-page-label" id="catalogPageLabel">Página 1</span>
+          <button class="button secondary" type="button" id="catalogNext">Próxima</button>
+        </div>
       </section>
 
       <!-- BIBLIOTECA -->
@@ -360,9 +421,25 @@
       </section>
     </main>
 
-    <footer class="footer"><span><strong>MEU CINEMA</strong> · Seu universo audiovisual.</span><span>Estrutura inicial · V1.0</span></footer>
+    <footer class="footer"><span><strong>MEU CINEMA</strong> · Seu universo audiovisual.</span><span>Catálogo conectado · V1.1</span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="catalog-dialog" id="catalogDialog" aria-labelledby="catalogDialogTitle">
+    <div class="catalog-dialog-inner">
+      <button class="catalog-dialog-close" id="catalogDialogClose" type="button" aria-label="Fechar detalhes">✕</button>
+      <div class="catalog-dialog-backdrop" id="catalogDialogBackdrop"></div>
+      <div class="catalog-dialog-content">
+        <img class="catalog-dialog-poster" id="catalogDialogPoster" alt="Pôster do título" />
+        <div class="catalog-dialog-text">
+          <p class="catalog-dialog-kicker" id="catalogDialogKicker">Detalhes do título</p>
+          <h2 class="catalog-dialog-title" id="catalogDialogTitle"></h2>
+          <p class="catalog-dialog-meta" id="catalogDialogMeta"></p>
+          <p class="catalog-dialog-overview" id="catalogDialogOverview"></p>
+        </div>
+      </div>
+      <div class="catalog-dialog-footer">Informações e imagens fornecidas pelo TMDB. Meu Cinema não é endossado nem certificado pelo TMDB.</div>
+    </div>
+  </dialog>
 
   <script>
     const pages = ['inicio', 'explorar', 'biblioteca', 'diario', 'estatisticas', 'perfil'];
@@ -370,6 +447,12 @@
     const pageEls = [...document.querySelectorAll('.page')];
     const toast = document.getElementById('toast');
     let toastTimer;
+
+    // Configuração pública do projeto. A chave publishable pode ficar no frontend;
+    // o token do TMDB permanece exclusivamente nos Secrets da Edge Function.
+    const SUPABASE_URL = 'https://xnwppgytliifbanugvfn.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_kNmSZ8gdfqQ5EgylEDnpRA_dnbN96dg';
+    const TMDB_SEARCH_URL = `${SUPABASE_URL}/functions/v1/tmdb-search`;
 
     function showToast(message) {
       toast.textContent = message;
@@ -414,22 +497,218 @@
     } catch (e) { /* mantém o tema escuro inicial */ }
     themeButton.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
-    document.getElementById('searchButton').addEventListener('click', () => {
-      goToPage('explorar');
-      setTimeout(() => document.getElementById('catalogSearch').focus(), 100);
-      showToast('A pesquisa será conectada ao catálogo na próxima etapa.');
+    const catalogSearch = document.getElementById('catalogSearch');
+    const catalogStatus = document.getElementById('catalogStatus');
+    const catalogResults = document.getElementById('catalogResults');
+    const catalogPagination = document.getElementById('catalogPagination');
+    const catalogPageLabel = document.getElementById('catalogPageLabel');
+    const catalogPrev = document.getElementById('catalogPrev');
+    const catalogNext = document.getElementById('catalogNext');
+    const catalogDialog = document.getElementById('catalogDialog');
+    let catalogType = 'multi';
+    let catalogPage = 1;
+    let catalogTotalPages = 0;
+    let catalogItems = [];
+    let catalogDebounce;
+    let catalogAbortController;
+    let lastCatalogQuery = '';
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function releaseYear(date) {
+      return typeof date === 'string' && date.length >= 4 ? date.slice(0, 4) : 'Ano não informado';
+    }
+
+    function setCatalogMessage(message, kind = 'info') {
+      catalogStatus.textContent = message;
+      catalogStatus.dataset.kind = kind;
+      catalogResults.innerHTML = '';
+      catalogPagination.hidden = true;
+    }
+
+    function renderCatalogLoading() {
+      catalogStatus.textContent = 'Consultando o catálogo…';
+      catalogResults.innerHTML = '<div class="catalog-loading"><span class="catalog-spinner" aria-hidden="true"></span><span>Buscando histórias para você</span></div>';
+      catalogPagination.hidden = true;
+    }
+
+    function renderCatalogResults(items, data) {
+      catalogItems = items;
+      catalogTotalPages = Math.min(Number(data.total_pages) || 0, 5);
+      catalogPage = Number(data.page) || 1;
+
+      if (!items.length) {
+        catalogStatus.textContent = 'Nenhum resultado encontrado para esta pesquisa.';
+        catalogResults.innerHTML = '<div class="catalog-empty"><h2>Nenhuma história encontrada.</h2><p>Tente outro título ou altere o filtro entre filmes e séries.</p></div>';
+        catalogPagination.hidden = true;
+        return;
+      }
+
+      const total = Number(data.total_results) || items.length;
+      catalogStatus.textContent = `${total.toLocaleString('pt-BR')} resultado(s) encontrados. Selecione um pôster para ver a sinopse completa.`;
+      catalogResults.innerHTML = items.map((item, index) => {
+        const isMovie = item.media_type === 'movie';
+        const title = escapeHTML(item.title || 'Título sem nome');
+        const year = escapeHTML(releaseYear(item.release_date));
+        const poster = typeof item.poster_url === 'string' && item.poster_url.startsWith('https://image.tmdb.org/')
+          ? item.poster_url : '';
+        const rating = Number(item.vote_average);
+        const ratingLabel = Number.isFinite(rating) && rating > 0 ? rating.toFixed(1) : '—';
+        const overview = escapeHTML(item.overview || 'Sinopse não disponível.');
+        const posterMarkup = poster
+          ? `<img class="catalog-poster" src="${escapeHTML(poster)}" alt="Pôster de ${title}" loading="lazy" />`
+          : `<span class="catalog-poster-fallback" aria-label="Pôster indisponível"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3zM3 8h18"/></svg></span>`;
+        return `<article class="catalog-card">
+          <button class="catalog-poster-button" type="button" data-catalog-index="${index}" aria-label="Ver detalhes de ${title}">
+            ${posterMarkup}
+            <span class="catalog-kind">${isMovie ? 'Filme' : 'Série'}</span>
+            <span class="catalog-rating">★ ${ratingLabel}</span>
+          </button>
+          <h3>${title}</h3>
+          <p class="catalog-card-meta">${year} · ${isMovie ? 'Filme' : 'Série'}</p>
+          <p class="catalog-card-overview">${overview}</p>
+        </article>`;
+      }).join('');
+
+      catalogPagination.hidden = catalogTotalPages <= 1;
+      catalogPageLabel.textContent = `Página ${catalogPage} de ${catalogTotalPages}`;
+      catalogPrev.disabled = catalogPage <= 1;
+      catalogNext.disabled = catalogPage >= catalogTotalPages || catalogPage >= 5;
+    }
+
+    async function searchCatalog(query, page = 1) {
+      const cleanQuery = query.trim();
+      if (cleanQuery.length < 2) {
+        lastCatalogQuery = '';
+        setCatalogMessage('Pesquise pelo nome de um filme ou série para encontrar pôsteres, sinopses e informações no catálogo.');
+        return;
+      }
+
+      lastCatalogQuery = cleanQuery;
+      if (catalogAbortController) catalogAbortController.abort();
+      catalogAbortController = new AbortController();
+      renderCatalogLoading();
+
+      try {
+        const response = await fetch(TMDB_SEARCH_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_PUBLISHABLE_KEY
+          },
+          body: JSON.stringify({
+            query: cleanQuery,
+            type: catalogType,
+            language: 'pt-BR',
+            page
+          }),
+          signal: catalogAbortController.signal
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const message = response.status === 401
+            ? 'A chamada foi recusada pelo Supabase. Confira a configuração Verify JWT da função.'
+            : response.status === 429
+              ? 'Muitas pesquisas em sequência. Aguarde um pouco e tente novamente.'
+              : data.error || `Não foi possível consultar o catálogo (erro ${response.status}).`;
+          setCatalogMessage(message, 'error');
+          return;
+        }
+
+        if (!Array.isArray(data.results)) {
+          setCatalogMessage('A resposta do catálogo veio em um formato inesperado.', 'error');
+          return;
+        }
+        renderCatalogResults(data.results, data);
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+        setCatalogMessage('Não foi possível conectar ao catálogo. Verifique sua conexão e tente novamente.', 'error');
+      }
+    }
+
+    function scheduleCatalogSearch(immediate = false) {
+      clearTimeout(catalogDebounce);
+      const query = catalogSearch.value;
+      if (query.trim().length < 2) {
+        if (catalogAbortController) catalogAbortController.abort();
+        setCatalogMessage('Digite pelo menos 2 caracteres para pesquisar filmes e séries.');
+        return;
+      }
+      catalogDebounce = setTimeout(() => searchCatalog(query, 1), immediate ? 0 : 450);
+    }
+
+    catalogSearch.addEventListener('input', () => scheduleCatalogSearch(false));
+    catalogSearch.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        scheduleCatalogSearch(true);
+      }
     });
 
-    document.querySelectorAll('.subnav button, .toolbar .filter-chip').forEach(button => {
-      if (button.closest('#page-explorar') || button.closest('#page-biblioteca')) {
-        button.addEventListener('click', () => {
-          const group = button.parentElement;
-          group.querySelectorAll('button').forEach(el => el.classList.remove('active'));
-          button.classList.add('active');
-          if (button.closest('#page-biblioteca')) showToast('Os filtros serão ativados quando a biblioteca estiver conectada.');
-          if (button.closest('#page-explorar')) showToast('Os filtros serão ativados quando o catálogo estiver conectado.');
+    document.querySelectorAll('[data-catalog-type]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-catalog-type]').forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
         });
-      }
+        catalogType = button.dataset.catalogType;
+        if (catalogSearch.value.trim().length >= 2) searchCatalog(catalogSearch.value, 1);
+      });
+    });
+
+    catalogPrev.addEventListener('click', () => {
+      if (catalogPage > 1) searchCatalog(lastCatalogQuery, catalogPage - 1);
+    });
+    catalogNext.addEventListener('click', () => {
+      if (catalogPage < catalogTotalPages && catalogPage < 5) searchCatalog(lastCatalogQuery, catalogPage + 1);
+    });
+
+    catalogResults.addEventListener('click', event => {
+      const button = event.target.closest('[data-catalog-index]');
+      if (!button) return;
+      const item = catalogItems[Number(button.dataset.catalogIndex)];
+      if (!item) return;
+      const isMovie = item.media_type === 'movie';
+      const poster = typeof item.poster_url === 'string' && item.poster_url.startsWith('https://image.tmdb.org/') ? item.poster_url : '';
+      const backdrop = typeof item.backdrop_url === 'string' && item.backdrop_url.startsWith('https://image.tmdb.org/') ? item.backdrop_url : '';
+      document.getElementById('catalogDialogKicker').textContent = isMovie ? 'Filme' : 'Série';
+      document.getElementById('catalogDialogTitle').textContent = item.title || 'Título sem nome';
+      const rating = Number(item.vote_average);
+      const ratingText = Number.isFinite(rating) && rating > 0 ? ` · Nota TMDB ${rating.toFixed(1)}/10` : '';
+      document.getElementById('catalogDialogMeta').textContent = `${releaseYear(item.release_date)}${ratingText}${item.original_title && item.original_title !== item.title ? ` · Título original: ${item.original_title}` : ''}`;
+      document.getElementById('catalogDialogOverview').textContent = item.overview || 'Sinopse não disponível no momento.';
+      const posterEl = document.getElementById('catalogDialogPoster');
+      if (poster) { posterEl.src = poster; posterEl.hidden = false; } else { posterEl.removeAttribute('src'); posterEl.hidden = true; }
+      const backdropEl = document.getElementById('catalogDialogBackdrop');
+      backdropEl.style.backgroundImage = backdrop
+        ? `linear-gradient(0deg, var(--surface) 0%, rgba(0,0,0,.08) 100%), url("${backdrop}")`
+        : '';
+      catalogDialog.showModal();
+    });
+
+    document.getElementById('catalogDialogClose').addEventListener('click', () => catalogDialog.close());
+    catalogDialog.addEventListener('click', event => {
+      if (event.target === catalogDialog) catalogDialog.close();
+    });
+
+    document.getElementById('searchButton').addEventListener('click', () => {
+      goToPage('explorar');
+      setTimeout(() => catalogSearch.focus(), 100);
+    });
+
+    document.querySelectorAll('.subnav button').forEach(button => {
+      button.addEventListener('click', () => {
+        const group = button.parentElement;
+        group.querySelectorAll('button').forEach(el => el.classList.remove('active'));
+        button.classList.add('active');
+        showToast('Sua biblioteca será conectada ao perfil na próxima etapa.');
+      });
     });
   </script>
 </body>

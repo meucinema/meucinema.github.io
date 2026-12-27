@@ -1,45 +1,32 @@
-MEU CINEMA V1.4 — PROGRESSO DE SÉRIES POR EPISÓDIO
+MEU CINEMA V1.5
 
-O QUE MUDA
-- Filmes continuam com botão único “Marcar como assistido” e nota pessoal de 0 a 10.
-- Séries deixam de usar o mesmo botão dos filmes.
-- Ao abrir uma série, o site carrega temporadas e episódios reais do TMDB.
-- Cada episódio tem seu próprio botão “Marcar assistido” / “Assistido”.
-- É possível concluir uma temporada inteira ou todos os episódios da série.
-- A série pode receber uma nota geral de 0 a 10, separada do progresso dos episódios.
-- Biblioteca mostra progresso de episódios; Diário registra episódios individualmente.
+O QUE MUDOU
+- Filmes: data e horário registrados automaticamente ao marcar como assistido; não há campo de data manual.
+- Séries: cada episódio assistido pode receber nota própria de 0 a 10, em intervalos de 0,5.
+- A nota geral da série é a média das notas dos episódios avaliados. Episódios sem nota são ignorados.
+- Editar ou remover a nota de um episódio recalcula a média automaticamente.
+- A média aparece no detalhe da série e na biblioteca.
+- Marcar uma temporada/série como concluída preserva notas e datas já registradas nos episódios.
+- O diário mostra a nota de cada episódio quando houver avaliação.
 
-ATUALIZAÇÕES NECESSÁRIAS
-Esta versão precisa de uma migração SQL e de uma atualização da Edge Function para consultar temporadas/episódios. Faça nesta ordem:
+ARQUIVOS
+- index.html: site atualizado para publicar no GitHub Pages.
+- supabase-episode-ratings-v1.5.sql: migração para quem já instalou o banco V1.4.
+- supabase-setup-v1.5.sql: configuração completa para um projeto Supabase novo.
+- tmdb-search-index.ts: função TMDB V1.4, sem alterações nesta atualização.
 
-1. SUPABASE SQL
-   - Abra SQL Editor > New query.
-   - Cole todo o arquivo supabase-setup-v1.4.sql.
-   - Execute uma vez.
-   - Ele cria (ou mantém) a biblioteca de filmes, cria user_series_progress e user_episode_progress, ativa RLS e migra as séries antigas da tabela user_library para acompanhamento por episódio. As notas existentes são preservadas; nenhum episódio será marcado como assistido automaticamente.
+INSTALAÇÃO — PROJETO QUE JÁ ESTÁ NA V1.4
+1. Abra Supabase > SQL Editor > New query.
+2. Cole e execute supabase-episode-ratings-v1.5.sql.
+3. Não é necessário atualizar a Edge Function tmdb-search.
+4. No GitHub, substitua o index.html pelo index.html deste pacote e faça commit na branch principal.
+5. Faça um teste: pesquise uma série, marque um episódio como assistido e atribua uma nota.
 
-2. EDGE FUNCTION
-   - Abra Edge Functions > tmdb-search > Code > index.ts.
-   - Substitua todo o conteúdo pelo arquivo tmdb-search-index-v1.4.ts.
-   - Deploy updates.
-   - Mantenha o secret TMDB_READ_ACCESS_TOKEN.
-   - A função passa a suportar action=tv_details e action=tv_season, além de manter pesquisa e populares.
-
-3. GITHUB PAGES
-   - Substitua o index.html da raiz pelo index.html deste pacote.
-   - Faça commit na branch principal.
-
-4. TESTES
-   - Pesquise uma série e abra os detalhes.
-   - Confira se temporadas e episódios carregam.
-   - Marque um episódio e confirme o progresso.
-   - Marque uma temporada como concluída.
-   - Teste “Concluir série inteira” em uma série curta.
-   - Abra Biblioteca e Diário para conferir os registros.
+PROJETO NOVO
+- Use supabase-setup-v1.5.sql como configuração completa do banco, em vez dos SQL de versões anteriores.
 
 OBSERVAÇÕES
-- O token TMDB continua somente nos Secrets do Supabase.
-- A Publishable key pode permanecer no frontend.
-- O frontend mantém fallback local caso o banco não esteja configurado, mas a sincronização entre dispositivos exige Supabase Auth e a migração SQL.
-- A autenticação anônima precisa estar habilitada no Supabase para guardar registros associados a uma sessão.
-- TMDB pode não ter imagem, sinopse, duração ou data para todos os episódios; o layout mantém um estado alternativo.
+- A coluna antiga user_series_progress.personal_rating é mantida para compatibilidade, mas a interface não a utiliza mais.
+- A coluna user_episode_progress.personal_rating guarda a nota individual de cada episódio.
+- watched_at é definido automaticamente no momento do registro e fica disponível para organizar os ciclos anuais e retrospectivas.
+- A sincronização online depende da autenticação anônima e das políticas RLS já configuradas no Supabase.

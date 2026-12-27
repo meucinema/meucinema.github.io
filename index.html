@@ -364,9 +364,8 @@
     .rating-editor-heading strong { color:var(--rose); font-size:18px; font-weight:800; font-variant-numeric:tabular-nums; }
     .personal-rating-slider { display:block; width:100%; accent-color:var(--wine-strong); cursor:pointer; }
     .rating-range-labels { display:flex; justify-content:space-between; color:var(--muted); font-size:8px; }
-    .rating-editor-actions { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-top:16px; }
-    .watched-date-label { display:grid; gap:6px; color:var(--muted); font-size:9px; font-weight:800; }
-    .watched-date-label input { min-height:38px; min-width:155px; padding:0 11px; border:1px solid var(--line-strong); border-radius:10px; color:var(--text); background:var(--surface); font:inherit; font-size:10px; }
+    .rating-editor-actions { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:12px; margin-top:16px; }
+    .automatic-date-note { color:var(--muted); font-size:9px; line-height:1.45; }
     .tracker-feedback { min-height:15px; margin:10px 0 0; color:var(--muted); font-size:9px; line-height:1.5; }
     .library-sort { min-height:43px; padding:0 13px; border:1px solid var(--line-strong); border-radius:999px; color:var(--text-soft); background:var(--surface); font-size:10px; font-weight:800; }
     .library-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:22px 16px; margin-top:15px; }
@@ -396,7 +395,6 @@
       .tracker-heading { align-items:flex-start; flex-direction:column; }
       .tracker-heading h3 { font-size:20px; }
       .rating-editor-actions { align-items:stretch; flex-direction:column; }
-      .watched-date-label input { width:100%; }
       .rating-editor-actions .button { width:100%; }
       .library-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 11px; }
       .library-card h3 { font-size:10px; }
@@ -408,7 +406,7 @@
     @media (max-width:390px) { .library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
 
-    /* Meu Cinema V1.4 — séries acompanhadas por episódio */
+    /* Meu Cinema V1.5 — séries acompanhadas por episódio */
     .series-tracker-heading { align-items:flex-start; }
     .tracker-helper { margin:7px 0 0; max-width:520px; color:var(--muted); font-size:10px; line-height:1.65; }
     .series-progress-block { margin:19px 0 17px; padding:14px 15px; border:1px solid var(--line); border-radius:13px; background:var(--surface-2); }
@@ -430,10 +428,17 @@
     .episode-meta { margin-top:5px; color:var(--muted); font-size:8px; }
     .episode-toggle { min-width:112px; padding:9px 11px; border:1px solid var(--line); border-radius:9px; color:var(--text-soft); background:var(--surface-2); font-size:9px; font-weight:850; cursor:pointer; }
     .episode-toggle.is-watched { border-color:color-mix(in srgb,var(--success) 30%,var(--line)); color:var(--success); background:color-mix(in srgb,var(--success) 8%,var(--surface)); }
+    .episode-rating-editor { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:9px; padding-top:8px; border-top:1px solid var(--line); }
+    .episode-rating-editor label { color:var(--muted); font-size:8px; font-weight:850; }
+    .episode-rating-select { min-height:31px; min-width:88px; padding:0 8px; border:1px solid var(--line-strong); border-radius:8px; color:var(--text); background:var(--surface); font:inherit; font-size:9px; }
+    .episode-rating-save { min-height:31px; padding:6px 9px; border:1px solid color-mix(in srgb,var(--rose) 28%,var(--line)); border-radius:8px; color:var(--rose); background:color-mix(in srgb,var(--rose) 7%,var(--surface)); font-size:8px; font-weight:850; cursor:pointer; }
+    .episode-rating-save:hover { background:color-mix(in srgb,var(--rose) 14%,var(--surface)); }
+    .episode-rating-state { width:100%; color:var(--muted); font-size:8px; }
     .episode-loading,.episode-message { padding:22px 12px; border:1px dashed var(--line); border-radius:12px; color:var(--muted); font-size:10px; text-align:center; line-height:1.6; }
-    .series-rating-box { margin-top:20px; padding-top:17px; border-top:1px solid var(--line); }
-    .series-rating-box > .button { margin-top:12px; }
-    .series-rating-box .tracker-feedback { margin-top:10px; }
+    .series-rating-box { margin-top:20px; padding:17px 0 0; border-top:1px solid var(--line); }
+    .series-average-summary { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .series-average-value { display:block; margin-top:4px; color:var(--rose); font-size:24px; font-weight:900; letter-spacing:-.8px; }
+    .series-average-description { max-width:330px; margin:0; color:var(--muted); font-size:9px; line-height:1.6; text-align:right; }
     .library-series-progress { margin:4px 0 0; color:var(--muted); font-size:8px; }
     @media (max-width:760px) {
       .series-tracker-heading { flex-direction:column; }
@@ -563,7 +568,7 @@
       <!-- DIÁRIO -->
       <section class="page" id="page-diario" aria-labelledby="diaryTitle">
         <div class="page-heading"><div><p class="eyebrow">Cada sessão conta uma história</p><h1 id="diaryTitle">Diário</h1><p class="lead">Uma linha do tempo de tudo o que você assistiu, incluindo primeiras experiências e reassistidas.</p></div><div class="heading-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg></div></div>
-        <div class="diary-intro"><article class="diary-card"><p class="eyebrow">Seu registro</p><h3>Uma memória de cada vez.</h3><p>Registre quando assistiu, sua nota e uma impressão pessoal. Com o tempo, este espaço se tornará um arquivo das suas experiências.</p></article><article class="diary-card"><p class="eyebrow">Organização</p><h3>Por data, do seu jeito.</h3><p>Filtre por ano, mês, filmes, séries ou sessões repetidas. O histórico permanece mesmo quando o status de um título muda.</p></article></div>
+        <div class="diary-intro"><article class="diary-card"><p class="eyebrow">Seu registro</p><h3>Uma memória de cada vez.</h3><p>Ao marcar um filme ou episódio como assistido, a data e o horário são registrados automaticamente. Com o tempo, este espaço se tornará um arquivo das suas experiências.</p></article><article class="diary-card"><p class="eyebrow">Organização</p><h3>Por data, do seu jeito.</h3><p>Filtre por ano, mês, filmes, séries ou sessões repetidas. O histórico permanece mesmo quando o status de um título muda.</p></article></div>
         <p class="catalog-status" id="diaryStatus" role="status" aria-live="polite">Suas primeiras experiências aparecerão aqui.</p>
         <div class="diary-list" id="diaryResults" aria-live="polite"></div>
         <div class="empty-state" id="diaryEmpty" hidden><div class="empty-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v6h6M8 14h8M8 17h5"/></svg></div><h2>Seu diário ainda está em branco.</h2><p>Marque um filme ou uma série como assistido para começar a construir seu histórico audiovisual.</p><button class="button primary" type="button" data-go="explorar">Encontrar um título</button></div>
@@ -584,7 +589,7 @@
       </section>
     </main>
 
-    <footer class="footer"><span><strong>MEU CINEMA</strong> · Seu universo audiovisual.</span><span>Catálogo e progresso por episódio · V1.4</span></footer>
+    <footer class="footer"><span><strong>MEU CINEMA</strong> · Seu universo audiovisual.</span><span>Diário audiovisual e notas por episódio · V1.5</span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog class="catalog-dialog" id="catalogDialog" aria-labelledby="catalogDialogTitle">
@@ -614,8 +619,8 @@
             <input id="personalRatingSlider" class="personal-rating-slider" type="range" min="0" max="10" step="0.5" value="5" />
             <div class="rating-range-labels"><span>0 · Não gostei</span><span>10 · Favorito</span></div>
             <div class="rating-editor-actions">
-              <label class="watched-date-label" for="watchedDate">Data em que assistiu<input id="watchedDate" type="date" /></label>
               <button class="button primary" type="button" id="saveRatingBtn">Salvar avaliação</button>
+              <span class="automatic-date-note">Data e horário registrados automaticamente.</span>
             </div>
             <p class="tracker-feedback" id="trackerFeedback" role="status" aria-live="polite"></p>
           </div>
@@ -636,12 +641,14 @@
             <button class="button secondary" type="button" id="markSeasonCompleteBtn" disabled>Concluir temporada</button>
           </div>
           <div class="episode-list" id="episodeList"><div class="episode-loading">Carregando temporadas e episódios…</div></div>
-          <div class="series-rating-box">
-            <div class="rating-editor-heading"><label for="seriesRatingSlider">Sua nota para a série</label><strong id="seriesRatingValue">Ainda não avaliada</strong></div>
-            <input id="seriesRatingSlider" class="personal-rating-slider" type="range" min="0" max="10" step="0.5" value="5" />
-            <div class="rating-range-labels"><span>0 · Não gostei</span><span>10 · Favorita</span></div>
-            <button class="button primary" type="button" id="saveSeriesRatingBtn">Salvar nota da série</button>
-            <p class="tracker-feedback" id="seriesTrackerFeedback" role="status" aria-live="polite">A nota é da série como um todo; os episódios são marcados individualmente.</p>
+          <div class="series-rating-box" aria-live="polite">
+            <div class="series-average-summary">
+              <div>
+                <p class="eyebrow">Nota geral da série</p>
+                <strong class="series-average-value" id="seriesAverageValue">— / 10</strong>
+              </div>
+              <p class="series-average-description" id="seriesAverageDescription">A média será calculada automaticamente com as notas dos episódios avaliados.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -728,13 +735,24 @@
     function episodeKey(item) { return `${item.series_tmdb_id}:${item.season_number}:${item.episode_number}`; }
     function findSeriesItem(item) { return seriesItems.find(entry => seriesKey(entry) === seriesKey(item)) || null; }
     function findEpisode(item) { return episodeItems.find(entry => episodeKey(entry) === episodeKey(item)) || null; }
+    function getSeriesRatingSummary(series) {
+      const id = seriesKey(series);
+      const ratings = episodeItems
+        .filter(ep => String(ep.series_tmdb_id) === id && ep.personal_rating !== null && ep.personal_rating !== undefined && Number.isFinite(Number(ep.personal_rating)))
+        .map(ep => Number(ep.personal_rating));
+      return {
+        average: ratings.length ? Number((ratings.reduce((sum, value) => sum + value, 0) / ratings.length).toFixed(1)) : null,
+        ratedEpisodes: ratings.length
+      };
+    }
     function getAllLibraryDisplayItems() {
       return [
         ...libraryItems,
         ...seriesItems.map(series => {
           const episodes = episodeItems.filter(ep => String(ep.series_tmdb_id) === seriesKey(series));
           const latest = episodes.reduce((value, ep) => !value || new Date(ep.watched_at) > new Date(value) ? ep.watched_at : value, null);
-          return { ...series, media_type:'tv', watched_at: latest || series.updated_at || series.created_at, watched_episode_count: episodes.length, status: series.status || 'watching' };
+          const ratingSummary = getSeriesRatingSummary(series);
+          return { ...series, media_type:'tv', personal_rating:ratingSummary.average, series_average_rating:ratingSummary.average, episode_rating_count:ratingSummary.ratedEpisodes, watched_at: latest || series.updated_at || series.created_at, watched_episode_count: episodes.length, status: series.status || 'watching' };
         })
       ];
     }
@@ -891,17 +909,6 @@
       }
     }
 
-    function localDateInputValue(isoDate) {
-      const date = isoDate ? new Date(isoDate) : new Date();
-      if (Number.isNaN(date.getTime())) return new Date().toISOString().slice(0,10);
-      const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-      return local.toISOString().slice(0,10);
-    }
-
-    function dateInputToISO(value) {
-      return value ? new Date(`${value}T12:00:00`).toISOString() : new Date().toISOString();
-    }
-
     function formatWatchedDate(value) {
       if (!value) return 'Data não informada';
       const date = new Date(value);
@@ -943,7 +950,7 @@
         const rating = item.personal_rating === null || item.personal_rating === undefined ? 'Sem nota' : `${Number(item.personal_rating).toFixed(1)}/10`;
         const posterMarkup = poster ? `<img class="library-poster" src="${escapeHTML(poster)}" alt="Pôster de ${title}" loading="lazy">` : '<span class="library-poster-fallback">🎬</span>';
         const isMovie = item.media_type === 'movie';
-        const count = isMovie ? '' : `<p class="library-series-progress">${Number(item.watched_episode_count || 0)} episódio(s) assistido(s)${item.number_of_episodes ? ` de ${item.number_of_episodes}` : ''}</p>`;
+        const count = isMovie ? '' : `<p class="library-series-progress">${Number(item.watched_episode_count || 0)} episódio(s) assistido(s)${item.number_of_episodes ? ` de ${item.number_of_episodes}` : ''}${item.episode_rating_count ? ` · média de ${item.episode_rating_count} avaliado(s)` : ''}</p>`;
         const state = isMovie ? '✓ Filme assistido' : (item.status === 'completed' ? '✓ Série concluída' : 'Acompanhando');
         return `<article class="library-card" data-library-index="${index}" tabindex="0" role="button" aria-label="Abrir ${title}">
           <div class="library-poster-wrap">${posterMarkup}<span class="library-watched-tag">${state}</span><span class="library-personal-rating">${escapeHTML(rating)}</span></div>
@@ -976,7 +983,7 @@
           : '<div class="library-poster-fallback">🎬</div>';
         const rating = item.diary_kind === 'movie'
           ? (item.personal_rating == null ? 'Ainda não avaliado' : `★ ${Number(item.personal_rating).toFixed(1)}/10`)
-          : 'Episódio assistido';
+          : (item.personal_rating == null ? 'Episódio assistido · sem nota' : `★ ${Number(item.personal_rating).toFixed(1)}/10`);
         return `<article class="diary-entry" data-diary-index="${index}" data-diary-kind="${item.diary_kind}" tabindex="0" role="button" aria-label="Abrir ${escapeHTML(item.diary_title)}">
           ${image}<div><h3 class="diary-entry-title">${escapeHTML(item.diary_title)}</h3><p class="diary-entry-meta">${escapeHTML(item.diary_subtitle)} · ${formatWatchedDate(item.diary_date)}</p></div><strong class="diary-entry-rating">${escapeHTML(rating)}</strong>
         </article>`;
@@ -992,7 +999,7 @@
       const average = document.getElementById('statAverage');
       const ratings = [
         ...libraryItems.map(item => item.personal_rating),
-        ...seriesItems.map(item => item.personal_rating)
+        ...episodeItems.map(item => item.personal_rating)
       ].filter(value => value !== null && value !== undefined && Number.isFinite(Number(value))).map(Number);
       if (watched) watched.textContent = String(libraryItems.length);
       if (rated) rated.textContent = String(episodeItems.length);
@@ -1077,21 +1084,34 @@
     async function persistEpisodeRecords(series, records) {
       if (!records.length) return { cloud:cloudLibraryActive };
       const map = new Map(episodeItems.map(item => [episodeKey(item), item]));
-      records.forEach(record => map.set(episodeKey(record), record));
+      const preparedRecords = records.map(record => {
+        const existing = map.get(episodeKey(record));
+        const merged = {
+          ...existing,
+          ...record,
+          watched_at: existing?.watched_at || record.watched_at || new Date().toISOString(),
+          personal_rating: Object.prototype.hasOwnProperty.call(record, 'personal_rating')
+            ? record.personal_rating
+            : (existing?.personal_rating ?? null)
+        };
+        map.set(episodeKey(merged), merged);
+        return merged;
+      });
       episodeItems = [...map.values()].sort((a,b) => new Date(b.watched_at || 0)-new Date(a.watched_at || 0));
       writeLocalEpisodes(episodeItems);
+      const currentStatus = findSeriesItem(series)?.status || 'watching';
       try {
         const user = await getOrCreateGuestUser();
-        const pending = records.map(record => ({ ...record, user_id:user.id }));
+        const pending = preparedRecords.map(record => ({ ...record, user_id:user.id }));
         const { error } = await supabaseClient.from('user_episode_progress').upsert(pending, { onConflict:'user_id,series_tmdb_id,season_number,episode_number' });
         if (error) throw error;
         cloudLibraryActive = true;
-        await persistSeriesRecord(series, { status:'watching' });
+        await persistSeriesRecord(series, { status:currentStatus });
         renderPersonalAreas();
         return { cloud:true };
       } catch (error) {
         cloudLibraryActive = false;
-        await persistSeriesRecord(series, { status:'watching' });
+        await persistSeriesRecord(series, { status:currentStatus });
         renderPersonalAreas();
         return { cloud:false, reason:error?.message || 'Não foi possível sincronizar os episódios.' };
       }
@@ -1130,6 +1150,13 @@
       document.getElementById('seriesProgressBar').style.width = `${percent}%`;
       const completeButton = document.getElementById('markSeriesCompleteBtn');
       if (completeButton) completeButton.disabled = total > 0 && watched >= total;
+      const ratingSummary = getSeriesRatingSummary(currentDialogItem);
+      const averageValue = document.getElementById('seriesAverageValue');
+      const averageDescription = document.getElementById('seriesAverageDescription');
+      if (averageValue) averageValue.textContent = ratingSummary.average === null ? '— / 10' : `${ratingSummary.average.toFixed(1)} / 10`;
+      if (averageDescription) averageDescription.textContent = ratingSummary.ratedEpisodes
+        ? `Média calculada com ${ratingSummary.ratedEpisodes} episódio(s) avaliado(s). Episódios sem nota não entram no cálculo.`
+        : 'Avalie os episódios que assistir. A média da série aparecerá automaticamente aqui.';
     }
 
     function renderEpisodeList(episodes) {
@@ -1143,15 +1170,29 @@
       const seriesId = String(currentDialogItem.tmdb_id ?? currentDialogItem.id);
       let watchedInSeason = 0;
       container.innerHTML = episodes.map(episode => {
-        const progressRecord = episodeItems.find(item => String(item.series_tmdb_id) === seriesId && Number(item.season_number) === Number(activeSeasonNumber) && Number(item.episode_number) === Number(episode.episode_number));
+        const episodeNumber = Number(episode.episode_number);
+        const progressRecord = episodeItems.find(item => String(item.series_tmdb_id) === seriesId && Number(item.season_number) === Number(activeSeasonNumber) && Number(item.episode_number) === episodeNumber);
         const isWatched = Boolean(progressRecord);
         if (isWatched) watchedInSeason++;
         const still = typeof episode.still_url === 'string' && episode.still_url.startsWith('https://image.tmdb.org/') ? `<img class="episode-still" src="${escapeHTML(episode.still_url)}" alt="Imagem de ${escapeHTML(episode.name)}" loading="lazy">` : '<div class="episode-still-fallback">▶</div>';
-        const number = `T${String(activeSeasonNumber).padStart(2,'0')} · EP ${String(episode.episode_number).padStart(2,'0')}`;
+        const number = `T${String(activeSeasonNumber).padStart(2,'0')} · EP ${String(episodeNumber).padStart(2,'0')}`;
         const meta = [episode.air_date || '', episode.runtime ? `${episode.runtime} min` : ''].filter(Boolean).join(' · ');
+        const rating = progressRecord?.personal_rating;
+        const hasRating = rating !== null && rating !== undefined && Number.isFinite(Number(rating));
+        const ratingOptions = Array.from({length:21}, (_, index) => index / 2).map(value =>
+          `<option value="${value}" ${hasRating && Number(rating) === value ? 'selected' : ''}>${value.toFixed(1).replace('.', ',')}</option>`
+        ).join('');
+        const ratingEditor = isWatched ? `<div class="episode-rating-editor">
+          <label for="episodeRating-${episodeNumber}">Nota do episódio</label>
+          <select class="episode-rating-select" id="episodeRating-${episodeNumber}" data-episode-rating="${episodeNumber}" aria-label="Nota do episódio ${episodeNumber}">
+            <option value="" ${!hasRating ? 'selected' : ''}>Sem nota</option>${ratingOptions}
+          </select>
+          <button class="episode-rating-save" type="button" data-save-episode-rating="${episodeNumber}">${hasRating ? 'Atualizar nota' : 'Salvar nota'}</button>
+          <span class="episode-rating-state">${hasRating ? `Sua nota: ${Number(rating).toFixed(1)}/10` : 'Este episódio ainda não foi avaliado.'}</span>
+        </div>` : '';
         return `<article class="episode-card">
-          ${still}<div><p class="episode-number">${number}</p><h4 class="episode-name">${escapeHTML(episode.name || 'Episódio sem título')}</h4><p class="episode-overview">${escapeHTML(episode.overview || 'Sinopse não disponível.')}</p><p class="episode-meta">${escapeHTML(meta)}</p></div>
-          <button class="episode-toggle ${isWatched ? 'is-watched' : ''}" type="button" data-episode-number="${Number(episode.episode_number)}" aria-pressed="${isWatched}">${isWatched ? '✓ Assistido' : 'Marcar assistido'}</button>
+          ${still}<div class="episode-main"><p class="episode-number">${number}</p><h4 class="episode-name">${escapeHTML(episode.name || 'Episódio sem título')}</h4><p class="episode-overview">${escapeHTML(episode.overview || 'Sinopse não disponível.')}</p><p class="episode-meta">${escapeHTML(meta)}</p>${ratingEditor}</div>
+          <button class="episode-toggle ${isWatched ? 'is-watched' : ''}" type="button" data-episode-number="${episodeNumber}" aria-pressed="${isWatched}">${isWatched ? '✓ Assistido' : 'Marcar assistido'}</button>
         </article>`;
       }).join('');
       const seasonButton = document.getElementById('markSeasonCompleteBtn');
@@ -1194,11 +1235,6 @@
         const record = seriesRecordFromItem(series, { number_of_episodes:Number(data.number_of_episodes || 0), number_of_seasons:Number(data.number_of_seasons || seasons.length) });
         const idx = seriesItems.findIndex(item => seriesKey(item) === seriesKey(series));
         if (idx >= 0) { seriesItems[idx] = { ...seriesItems[idx], ...record }; writeLocalSeries(seriesItems); }
-        const ratingRecord = findSeriesItem(series);
-        const slider = document.getElementById('seriesRatingSlider');
-        const ratingValue = document.getElementById('seriesRatingValue');
-        slider.value = ratingRecord?.personal_rating == null ? '5' : String(ratingRecord.personal_rating);
-        ratingValue.textContent = ratingRecord?.personal_rating == null ? 'Ainda não avaliada' : `${Number(ratingRecord.personal_rating).toFixed(1)}/10`;
         renderSeriesProgress();
         if (seasons.length) {
           const preferred = seasons.find(season => Number(season.season_number) === 1) || seasons[0];
@@ -1284,17 +1320,27 @@
       }
     }
 
-    async function handleSaveSeriesRating() {
+    async function handleSaveEpisodeRating(episodeNumber) {
       if (!currentDialogItem || currentDialogItem.media_type !== 'tv') return;
-      const rating = Number(document.getElementById('seriesRatingSlider').value);
-      const result = await persistSeriesRecord(currentDialogItem, {
-        personal_rating:rating,
-        number_of_episodes:currentSeriesDetails?.number_of_episodes ?? null,
-        number_of_seasons:currentSeriesDetails?.number_of_seasons ?? null
-      });
-      document.getElementById('seriesRatingValue').textContent = `${rating.toFixed(1)}/10`;
-      document.getElementById('seriesTrackerFeedback').textContent = result.cloud ? 'Sua nota da série foi salva na sua conta.' : 'Nota salva neste navegador. A sincronização online ainda precisa ser configurada.';
-      showToast(result.cloud ? 'Nota da série salva.' : 'Nota salva neste navegador.');
+      const episode = currentSeasonEpisodes.find(item => Number(item.episode_number) === Number(episodeNumber));
+      if (!episode) return;
+      const record = episodeRecordFromTmdb(currentDialogItem, { ...episode, season_number:activeSeasonNumber });
+      const existing = findEpisode(record);
+      if (!existing) {
+        showToast('Marque o episódio como assistido antes de avaliá-lo.');
+        return;
+      }
+      const select = document.querySelector(`[data-episode-rating="${Number(episodeNumber)}"]`);
+      if (!select) return;
+      const rating = select.value === '' ? null : Number(select.value);
+      if (rating !== null && (!Number.isFinite(rating) || rating < 0 || rating > 10 || Math.round(rating * 2) !== rating * 2)) {
+        showToast('Escolha uma nota válida entre 0 e 10.');
+        return;
+      }
+      const result = await persistEpisodeRecords(currentDialogItem, [{ ...existing, personal_rating:rating }]);
+      renderEpisodeList(currentSeasonEpisodes);
+      renderPersonalAreas();
+      showToast(result.cloud ? (rating === null ? 'Avaliação removida do episódio.' : 'Nota do episódio salva.') : 'Nota salva neste navegador; sincronização pendente.');
     }
 
     function updateTrackerPanel(item) {
@@ -1314,7 +1360,6 @@
       const ratingEditor = document.getElementById('ratingEditor');
       const slider = document.getElementById('personalRatingSlider');
       const ratingValue = document.getElementById('personalRatingValue');
-      const dateInput = document.getElementById('watchedDate');
       const feedback = document.getElementById('trackerFeedback');
       const saveButton = document.getElementById('saveRatingBtn');
       if (!markButton || !ratingEditor) return;
@@ -1326,23 +1371,21 @@
         const hasRating = existing.personal_rating !== null && existing.personal_rating !== undefined;
         slider.value = hasRating ? String(existing.personal_rating) : '5';
         ratingValue.textContent = hasRating ? `${Number(existing.personal_rating).toFixed(1)}/10` : 'Escolha de 0 a 10';
-        dateInput.value = localDateInputValue(existing.watched_at);
         saveButton.textContent = hasRating ? 'Atualizar avaliação' : 'Salvar avaliação';
         feedback.textContent = hasRating ? `Sua nota está registrada. Assistido em ${formatWatchedDate(existing.watched_at)}.` : `Filme registrado em ${formatWatchedDate(existing.watched_at)}. Você pode adicionar uma nota agora.`;
       } else {
         slider.value = '5';
         ratingValue.textContent = 'Escolha de 0 a 10';
-        dateInput.value = localDateInputValue(new Date().toISOString());
         feedback.textContent = '';
       }
     }
 
     async function handleMarkWatched() {
       if (!currentDialogItem) return;
-      const date = document.getElementById('watchedDate');
-      const result = await persistLibraryRecord(currentDialogItem, { watched_at: dateInputToISO(date?.value) });
+      // A data e a hora são capturadas automaticamente no momento do registro.
+      const result = await persistLibraryRecord(currentDialogItem);
       updateTrackerPanel(currentDialogItem);
-      showToast(result.cloud ? 'Título salvo na sua biblioteca.' : 'Título salvo neste navegador. A sincronização online ainda precisa ser configurada.');
+      showToast(result.cloud ? 'Filme registrado na sua biblioteca.' : 'Filme registrado neste navegador. A sincronização online ainda precisa ser configurada.');
     }
 
     async function handleRemoveWatched() {
@@ -1374,8 +1417,7 @@
     async function handleSaveRating() {
       if (!currentDialogItem || !findLibraryItem(currentDialogItem)) return;
       const rating = Number(document.getElementById('personalRatingSlider').value);
-      const date = document.getElementById('watchedDate').value;
-      const result = await persistLibraryRecord(currentDialogItem, { personal_rating: rating, watched_at: dateInputToISO(date) });
+      const result = await persistLibraryRecord(currentDialogItem, { personal_rating: rating });
       updateTrackerPanel(currentDialogItem);
       showToast(result.cloud ? 'Sua avaliação foi salva.' : 'Avaliação salva neste navegador. A sincronização online ainda precisa ser configurada.');
     }
@@ -1433,15 +1475,16 @@
         if (currentDialogItem && event.target.value !== '') loadSeriesSeason(currentDialogItem, Number(event.target.value), seriesRequestToken);
       });
       document.getElementById('episodeList').addEventListener('click', event => {
-        const button = event.target.closest('[data-episode-number]');
-        if (button) handleEpisodeToggle(Number(button.dataset.episodeNumber));
+        const saveRatingButton = event.target.closest('[data-save-episode-rating]');
+        if (saveRatingButton) {
+          handleSaveEpisodeRating(Number(saveRatingButton.dataset.saveEpisodeRating));
+          return;
+        }
+        const watchedButton = event.target.closest('[data-episode-number]');
+        if (watchedButton) handleEpisodeToggle(Number(watchedButton.dataset.episodeNumber));
       });
       document.getElementById('markSeasonCompleteBtn').addEventListener('click', handleMarkSeasonComplete);
       document.getElementById('markSeriesCompleteBtn').addEventListener('click', handleMarkSeriesComplete);
-      document.getElementById('saveSeriesRatingBtn').addEventListener('click', handleSaveSeriesRating);
-      document.getElementById('seriesRatingSlider').addEventListener('input', event => {
-        document.getElementById('seriesRatingValue').textContent = `${Number(event.target.value).toFixed(1)}/10`;
-      });
     }
 
     function showToast(message) {

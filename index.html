@@ -346,6 +346,68 @@
       .popular-arrow { display:none; }
       .popular-loading { min-height:210px; }
     }
+
+    /* Meu Cinema V1.3 — biblioteca pessoal e avaliações */
+    .empty-state[hidden] { display:none !important; }
+    .personal-tracker { margin: 0 26px 22px; padding: 19px 20px; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb,var(--surface-2) 72%,transparent); }
+    .tracker-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .tracker-heading .eyebrow { margin-bottom:5px; font-size:8px; }
+    .tracker-heading h3 { margin:0; font-family:var(--display); font-size:22px; font-weight:400; }
+    .tracker-heading .button { min-height:39px; padding-inline:15px; white-space:nowrap; }
+    .tracker-actions { display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:10px; }
+    .tracker-heading .button:disabled { opacity:.78; cursor:default; transform:none; background:var(--success); box-shadow:none; }
+    .tracker-remove { border:0; padding:8px 0; color:var(--muted); background:transparent; font-size:9px; font-weight:800; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    .tracker-remove:hover { color:var(--rose); }
+    .rating-editor { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+    .rating-editor[hidden] { display:none; }
+    .rating-editor-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+    .rating-editor-heading label { color:var(--text-soft); font-size:11px; font-weight:800; }
+    .rating-editor-heading strong { color:var(--rose); font-size:18px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .personal-rating-slider { display:block; width:100%; accent-color:var(--wine-strong); cursor:pointer; }
+    .rating-range-labels { display:flex; justify-content:space-between; color:var(--muted); font-size:8px; }
+    .rating-editor-actions { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-top:16px; }
+    .watched-date-label { display:grid; gap:6px; color:var(--muted); font-size:9px; font-weight:800; }
+    .watched-date-label input { min-height:38px; min-width:155px; padding:0 11px; border:1px solid var(--line-strong); border-radius:10px; color:var(--text); background:var(--surface); font:inherit; font-size:10px; }
+    .tracker-feedback { min-height:15px; margin:10px 0 0; color:var(--muted); font-size:9px; line-height:1.5; }
+    .library-sort { min-height:43px; padding:0 13px; border:1px solid var(--line-strong); border-radius:999px; color:var(--text-soft); background:var(--surface); font-size:10px; font-weight:800; }
+    .library-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:22px 16px; margin-top:15px; }
+    .library-grid:empty { display:none; }
+    .library-card { min-width:0; cursor:pointer; }
+    .library-poster-wrap { position:relative; overflow:hidden; aspect-ratio:2/3; border:1px solid var(--line); border-radius:13px; background:var(--surface-2); box-shadow:0 8px 22px rgba(0,0,0,.1); transition:transform .22s ease,box-shadow .22s ease; }
+    .library-card:hover .library-poster-wrap { transform:translateY(-4px); box-shadow:0 16px 30px rgba(0,0,0,.18); }
+    .library-poster { display:block; width:100%; height:100%; object-fit:cover; }
+    .library-poster-fallback { width:100%; height:100%; display:grid; place-items:center; color:var(--rose); background:var(--surface-2); }
+    .library-watched-tag { position:absolute; top:8px; left:8px; display:flex; align-items:center; gap:4px; padding:5px 8px; border:1px solid rgba(255,255,255,.2); border-radius:99px; color:#fff; background:rgba(20,13,16,.82); font-size:8px; font-weight:800; backdrop-filter:blur(8px); }
+    .library-personal-rating { position:absolute; right:8px; bottom:8px; padding:5px 8px; border:1px solid rgba(255,255,255,.16); border-radius:99px; color:#fff; background:rgba(20,13,16,.86); font-size:9px; font-weight:800; backdrop-filter:blur(8px); }
+    .library-card h3 { margin:10px 0 3px; color:var(--text); font-size:11px; line-height:1.45; font-weight:800; }
+    .library-card p { margin:0; color:var(--muted); font-size:9px; }
+    .library-sync-note { margin:0 0 12px; color:var(--muted); font-size:9px; line-height:1.6; }
+    .diary-list { display:grid; gap:11px; margin-top:20px; }
+    .diary-entry { display:grid; grid-template-columns:64px minmax(0,1fr) auto; align-items:center; gap:15px; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--surface); cursor:pointer; transition:border-color .18s ease,transform .18s ease; }
+    .diary-entry:hover { border-color:var(--rose); transform:translateY(-2px); }
+    .diary-entry img { display:block; width:64px; aspect-ratio:2/3; object-fit:cover; border-radius:8px; background:var(--surface-2); }
+    .diary-entry-title { margin:0 0 4px; font-size:12px; font-weight:800; }
+    .diary-entry-meta { margin:0; color:var(--muted); font-size:9px; line-height:1.6; }
+    .diary-entry-rating { color:var(--rose); font-size:13px; font-weight:800; white-space:nowrap; }
+    .library-sync-pill { display:inline-flex; align-items:center; gap:6px; margin:1px 0 3px; color:var(--muted); font-size:9px; }
+    .library-sync-pill::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--success); }
+    @media (max-width:1050px) { .library-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    @media (max-width:760px) {
+      .personal-tracker { margin:0 17px 18px; padding:15px; }
+      .tracker-heading { align-items:flex-start; flex-direction:column; }
+      .tracker-heading h3 { font-size:20px; }
+      .rating-editor-actions { align-items:stretch; flex-direction:column; }
+      .watched-date-label input { width:100%; }
+      .rating-editor-actions .button { width:100%; }
+      .library-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 11px; }
+      .library-card h3 { font-size:10px; }
+      .diary-entry { grid-template-columns:52px minmax(0,1fr); gap:11px; }
+      .diary-entry img { width:52px; }
+      .diary-entry-rating { grid-column:2; justify-self:start; }
+      .library-toolbar .library-sort { flex:1; }
+    }
+    @media (max-width:390px) { .library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
   </style>
 </head>
 <body>
@@ -446,22 +508,33 @@
       <!-- BIBLIOTECA -->
       <section class="page" id="page-biblioteca" aria-labelledby="libraryTitle">
         <div class="page-heading"><div><p class="eyebrow">Sua coleção pessoal</p><h1 id="libraryTitle">Biblioteca</h1><p class="lead">Tudo o que você assistiu, está acompanhando ou ainda deseja descobrir, organizado do seu jeito.</p></div><div class="heading-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 6h8M8 10h6"/></svg></div></div>
-        <div class="subnav" aria-label="Categorias da biblioteca"><button class="active" type="button">Todos</button><button type="button">Filmes</button><button type="button">Séries</button><button type="button">Assistidos</button><button type="button">Assistindo</button><button type="button">Quero assistir</button><button type="button">Favoritos</button><button type="button">Pausados</button><button type="button">Abandonados</button></div>
-        <div class="toolbar"><label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="Pesquisar na sua biblioteca…" aria-label="Pesquisar na biblioteca" /></label><button class="filter-chip" type="button">Ordenar por: recentes</button></div>
-        <div class="empty-state"><div class="empty-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></div><h2>Sua biblioteca começa com uma história.</h2><p>Quando você adicionar seu primeiro filme ou série, ele aparecerá aqui. Seus títulos e listas serão organizados sem preencher a tela com conteúdo de demonstração.</p><button class="button primary" type="button" data-go="explorar">Encontrar um título</button></div>
+        <div class="subnav" aria-label="Filtrar biblioteca">
+          <button class="active" type="button" data-library-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" data-library-filter="movie" aria-pressed="false">Filmes</button>
+          <button type="button" data-library-filter="tv" aria-pressed="false">Séries</button>
+        </div>
+        <div class="toolbar library-toolbar">
+          <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="librarySearch" type="search" placeholder="Pesquisar na sua biblioteca…" aria-label="Pesquisar na biblioteca" /></label>
+          <select class="filter-chip library-sort" id="librarySort" aria-label="Ordenar biblioteca"><option value="recent">Mais recentes</option><option value="rating">Melhor avaliados</option><option value="az">Ordem alfabética</option></select>
+        </div>
+        <p class="catalog-status" id="libraryStatus" role="status" aria-live="polite">Seus registros aparecerão aqui.</p>
+        <div class="library-grid" id="libraryResults" aria-live="polite"></div>
+        <div class="empty-state" id="libraryEmpty" hidden><div class="empty-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></div><h2>Sua biblioteca começa com uma história.</h2><p>Quando você marcar seu primeiro filme ou série como assistido, ele aparecerá aqui com sua avaliação pessoal.</p><button class="button primary" type="button" data-go="explorar">Encontrar um título</button></div>
       </section>
 
       <!-- DIÁRIO -->
       <section class="page" id="page-diario" aria-labelledby="diaryTitle">
         <div class="page-heading"><div><p class="eyebrow">Cada sessão conta uma história</p><h1 id="diaryTitle">Diário</h1><p class="lead">Uma linha do tempo de tudo o que você assistiu, incluindo primeiras experiências e reassistidas.</p></div><div class="heading-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg></div></div>
         <div class="diary-intro"><article class="diary-card"><p class="eyebrow">Seu registro</p><h3>Uma memória de cada vez.</h3><p>Registre quando assistiu, sua nota e uma impressão pessoal. Com o tempo, este espaço se tornará um arquivo das suas experiências.</p></article><article class="diary-card"><p class="eyebrow">Organização</p><h3>Por data, do seu jeito.</h3><p>Filtre por ano, mês, filmes, séries ou sessões repetidas. O histórico permanece mesmo quando o status de um título muda.</p></article></div>
-        <div class="empty-state"><div class="empty-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v6h6M8 14h8M8 17h5"/></svg></div><h2>Seu diário ainda está em branco.</h2><p>As sessões registradas aparecerão aqui em ordem cronológica. Você poderá registrar um filme novamente sem duplicar o título na biblioteca.</p></div>
+        <p class="catalog-status" id="diaryStatus" role="status" aria-live="polite">Suas primeiras experiências aparecerão aqui.</p>
+        <div class="diary-list" id="diaryResults" aria-live="polite"></div>
+        <div class="empty-state" id="diaryEmpty" hidden><div class="empty-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v6h6M8 14h8M8 17h5"/></svg></div><h2>Seu diário ainda está em branco.</h2><p>Marque um filme ou uma série como assistido para começar a construir seu histórico audiovisual.</p><button class="button primary" type="button" data-go="explorar">Encontrar um título</button></div>
       </section>
 
       <!-- ESTATÍSTICAS -->
       <section class="page" id="page-estatisticas" aria-labelledby="statsTitle">
         <div class="page-heading"><div><p class="eyebrow">Seu ano em perspectiva</p><h1 id="statsTitle">Estatísticas</h1><p class="lead">Descubra seus hábitos, gêneros favoritos, horas assistidas e como seu universo audiovisual evolui.</p></div><div class="heading-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m3 7 5-3 5 5 7-6"/></svg></div></div>
-        <div class="stat-row"><div class="stat-card"><span class="stat-number">—</span><span class="stat-label">Títulos assistidos</span><span class="stat-hint">Filmes e séries únicos</span></div><div class="stat-card"><span class="stat-number">—</span><span class="stat-label">Sessões registradas</span><span class="stat-hint">Inclui reassistidas</span></div><div class="stat-card"><span class="stat-number">—</span><span class="stat-label">Tempo total</span><span class="stat-hint">Horas de conteúdo</span></div></div>
+        <div class="stat-row"><div class="stat-card"><span class="stat-number" id="statWatched">0</span><span class="stat-label">Títulos assistidos</span><span class="stat-hint">Filmes e séries únicos</span></div><div class="stat-card"><span class="stat-number" id="statRated">0</span><span class="stat-label">Títulos avaliados</span><span class="stat-hint">Com nota pessoal</span></div><div class="stat-card"><span class="stat-number" id="statAverage">—</span><span class="stat-label">Sua nota média</span><span class="stat-hint">Escala de 0 a 10</span></div></div>
         <div class="section"><div class="content-grid"><article class="empty-panel"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-7"/></svg></div><div><h3>Seu ritmo ao longo do ano</h3><p>Gráficos mensais serão construídos a partir das sessões registradas.</p></div></article><article class="empty-panel"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><div><h3>Seus gostos em destaque</h3><p>Gêneros, décadas, países e notas ganharão forma conforme sua biblioteca crescer.</p></div></article></div></div>
       </section>
 
@@ -473,7 +546,7 @@
       </section>
     </main>
 
-    <footer class="footer"><span><strong>MEU CINEMA</strong> · Seu universo audiovisual.</span><span>Catálogo conectado · V1.2</span></footer>
+    <footer class="footer"><span><strong>MEU CINEMA</strong> · Seu universo audiovisual.</span><span>Catálogo e biblioteca pessoal · V1.3</span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog class="catalog-dialog" id="catalogDialog" aria-labelledby="catalogDialogTitle">
@@ -489,10 +562,30 @@
           <p class="catalog-dialog-overview" id="catalogDialogOverview"></p>
         </div>
       </div>
+      <section class="personal-tracker" aria-labelledby="trackerTitle">
+        <div class="tracker-heading">
+          <div><p class="eyebrow">Sua biblioteca</p><h3 id="trackerTitle">Sua experiência com este título</h3></div>
+          <div class="tracker-actions">
+            <button class="button primary" type="button" id="markWatchedBtn">Marcar como assistido</button>
+            <button class="tracker-remove" type="button" id="removeWatchedBtn" hidden>Remover da biblioteca</button>
+          </div>
+        </div>
+        <div class="rating-editor" id="ratingEditor" hidden>
+          <div class="rating-editor-heading"><label for="personalRatingSlider">Sua nota pessoal</label><strong id="personalRatingValue">Escolha de 0 a 10</strong></div>
+          <input id="personalRatingSlider" class="personal-rating-slider" type="range" min="0" max="10" step="0.5" value="5" />
+          <div class="rating-range-labels"><span>0 · Não gostei</span><span>10 · Favorito</span></div>
+          <div class="rating-editor-actions">
+            <label class="watched-date-label" for="watchedDate">Data em que assistiu<input id="watchedDate" type="date" /></label>
+            <button class="button primary" type="button" id="saveRatingBtn">Salvar avaliação</button>
+          </div>
+          <p class="tracker-feedback" id="trackerFeedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
       <div class="catalog-dialog-footer">Informações e imagens fornecidas pelo TMDB. Meu Cinema não é endossado nem certificado pelo TMDB.</div>
     </div>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const pages = ['inicio', 'explorar', 'biblioteca', 'diario', 'estatisticas', 'perfil'];
     const navItems = [...document.querySelectorAll('.nav-item[data-page]')];
@@ -505,6 +598,364 @@
     const SUPABASE_URL = 'https://xnwppgytliifbanugvfn.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_kNmSZ8gdfqQ5EgylEDnpRA_dnbN96dg';
     const TMDB_SEARCH_URL = `${SUPABASE_URL}/functions/v1/tmdb-search`;
+
+    // A biblioteca usa autenticação anônima do Supabase quando ativada e, na ausência
+    // dessa configuração, mantém uma cópia local claramente identificada no navegador.
+    const LIBRARY_STORAGE_KEY = 'meu-cinema-library-v1';
+    const supabaseClient = window.supabase?.createClient
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+        })
+      : null;
+    let libraryItems = readLocalLibrary();
+    let filteredLibraryItems = [];
+    let libraryFilter = 'all';
+    let currentDialogItem = null;
+    let cloudLibraryActive = false;
+    let guestUserPromise = null;
+
+    function readLocalLibrary() {
+      try {
+        const value = JSON.parse(localStorage.getItem(LIBRARY_STORAGE_KEY) || '[]');
+        return Array.isArray(value) ? value : [];
+      } catch { return []; }
+    }
+
+    function writeLocalLibrary(items) {
+      try { localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(items)); }
+      catch { /* A biblioteca continua em memória durante esta sessão. */ }
+    }
+
+    function libraryItemKey(item) {
+      return `${item.media_type}:${item.tmdb_id ?? item.id}`;
+    }
+
+    function findLibraryItem(item) {
+      if (!item) return null;
+      return libraryItems.find(entry => libraryItemKey(entry) === libraryItemKey({
+        media_type: item.media_type,
+        tmdb_id: item.tmdb_id ?? item.id
+      })) || null;
+    }
+
+    async function getOrCreateGuestUser() {
+      if (!supabaseClient) throw new Error('SDK do Supabase indisponível.');
+      if (guestUserPromise) return guestUserPromise;
+      guestUserPromise = (async () => {
+        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (sessionData.session?.user) return sessionData.session.user;
+        const { data, error } = await supabaseClient.auth.signInAnonymously({
+          options: { data: { app: 'Meu Cinema' } }
+        });
+        if (error) throw error;
+        if (!data.user) throw new Error('Não foi possível criar a sessão de visitante.');
+        return data.user;
+      })();
+      try { return await guestUserPromise; }
+      finally { guestUserPromise = null; }
+    }
+
+    function toDatabaseRecord(item, userId) {
+      return {
+        user_id: userId,
+        tmdb_id: Number(item.tmdb_id ?? item.id),
+        media_type: item.media_type,
+        title: String(item.title || 'Título sem nome'),
+        original_title: item.original_title || null,
+        overview: item.overview || '',
+        release_date: item.release_date || null,
+        poster_path: item.poster_path || null,
+        poster_url: item.poster_url || null,
+        backdrop_path: item.backdrop_path || null,
+        backdrop_url: item.backdrop_url || null,
+        tmdb_vote_average: Number.isFinite(Number(item.tmdb_vote_average ?? item.vote_average))
+          ? Number(item.tmdb_vote_average ?? item.vote_average) : null,
+        status: 'watched',
+        personal_rating: item.personal_rating === null || item.personal_rating === undefined
+          ? null : Number(item.personal_rating),
+        watched_at: item.watched_at || new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    async function fetchCloudLibrary() {
+      if (!supabaseClient) return null;
+      const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+      if (sessionError) return null;
+      const user = sessionData.session?.user;
+      if (!user) return null;
+      const { data, error } = await supabaseClient
+        .from('user_library')
+        .select('id,user_id,tmdb_id,media_type,title,original_title,overview,release_date,poster_path,poster_url,backdrop_path,backdrop_url,tmdb_vote_average,status,personal_rating,watched_at,created_at,updated_at')
+        .eq('user_id', user.id)
+        .order('watched_at', { ascending: false });
+      if (error) return null;
+      cloudLibraryActive = true;
+      return data || [];
+    }
+
+    function mergeLibraryItems(primary, secondary) {
+      const map = new Map();
+      [...(secondary || []), ...(primary || [])].forEach(item => map.set(libraryItemKey(item), item));
+      return [...map.values()].sort((a,b) => new Date(b.watched_at || b.updated_at || 0) - new Date(a.watched_at || a.updated_at || 0));
+    }
+
+    async function hydrateLibrary() {
+      const cloudItems = await fetchCloudLibrary();
+      if (cloudItems) {
+        libraryItems = mergeLibraryItems(cloudItems, libraryItems);
+        writeLocalLibrary(libraryItems);
+      } else {
+        libraryItems = readLocalLibrary();
+      }
+      renderPersonalAreas();
+    }
+
+    function localUpsert(record) {
+      const key = libraryItemKey(record);
+      const index = libraryItems.findIndex(item => libraryItemKey(item) === key);
+      if (index >= 0) libraryItems[index] = { ...libraryItems[index], ...record };
+      else libraryItems.unshift(record);
+      libraryItems.sort((a,b) => new Date(b.watched_at || 0) - new Date(a.watched_at || 0));
+      writeLocalLibrary(libraryItems);
+    }
+
+    async function persistLibraryRecord(item, changes = {}) {
+      const existing = findLibraryItem(item);
+      const record = {
+        ...item,
+        tmdb_id: Number(item.tmdb_id ?? item.id),
+        media_type: item.media_type,
+        personal_rating: changes.personal_rating !== undefined
+          ? changes.personal_rating
+          : (existing?.personal_rating ?? null),
+        watched_at: changes.watched_at || existing?.watched_at || new Date().toISOString(),
+        status: 'watched'
+      };
+      localUpsert(record);
+      try {
+        const user = await getOrCreateGuestUser();
+        const pending = libraryItems.map(entry => toDatabaseRecord(entry, user.id));
+        const { error } = await supabaseClient
+          .from('user_library')
+          .upsert(pending, { onConflict: 'user_id,tmdb_id,media_type' });
+        if (error) throw error;
+        cloudLibraryActive = true;
+        const fresh = await fetchCloudLibrary();
+        if (fresh) libraryItems = mergeLibraryItems(fresh, libraryItems);
+        writeLocalLibrary(libraryItems);
+        renderPersonalAreas();
+        return { saved: true, cloud: true };
+      } catch (error) {
+        cloudLibraryActive = false;
+        renderPersonalAreas();
+        return { saved: true, cloud: false, reason: error?.message || 'Configuração do banco ainda pendente.' };
+      }
+    }
+
+    function localDateInputValue(isoDate) {
+      const date = isoDate ? new Date(isoDate) : new Date();
+      if (Number.isNaN(date.getTime())) return new Date().toISOString().slice(0,10);
+      const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+      return local.toISOString().slice(0,10);
+    }
+
+    function dateInputToISO(value) {
+      return value ? new Date(`${value}T12:00:00`).toISOString() : new Date().toISOString();
+    }
+
+    function formatWatchedDate(value) {
+      if (!value) return 'Data não informada';
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? 'Data não informada' : date.toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' });
+    }
+
+    function renderPersonalAreas() {
+      renderLibrary();
+      renderDiary();
+      renderStatistics();
+      const syncNote = document.getElementById('libraryStatus');
+      if (syncNote) {
+        syncNote.textContent = cloudLibraryActive
+          ? `${libraryItems.length} título(s) na sua biblioteca · sincronização com sua sessão Supabase ativa.`
+          : `${libraryItems.length} título(s) na sua biblioteca · registros salvos neste navegador nesta etapa.`;
+      }
+    }
+
+    function renderLibrary() {
+      const results = document.getElementById('libraryResults');
+      const empty = document.getElementById('libraryEmpty');
+      if (!results || !empty) return;
+      const query = (document.getElementById('librarySearch')?.value || '').trim().toLocaleLowerCase('pt-BR');
+      const sort = document.getElementById('librarySort')?.value || 'recent';
+      filteredLibraryItems = libraryItems.filter(item => {
+        const typeMatch = libraryFilter === 'all' || item.media_type === libraryFilter;
+        const queryMatch = !query || String(item.title || '').toLocaleLowerCase('pt-BR').includes(query);
+        return typeMatch && queryMatch;
+      });
+      if (sort === 'rating') filteredLibraryItems.sort((a,b) => (Number(b.personal_rating ?? -1) - Number(a.personal_rating ?? -1)) || new Date(b.watched_at)-new Date(a.watched_at));
+      if (sort === 'az') filteredLibraryItems.sort((a,b) => String(a.title).localeCompare(String(b.title), 'pt-BR'));
+      if (sort === 'recent') filteredLibraryItems.sort((a,b) => new Date(b.watched_at || 0)-new Date(a.watched_at || 0));
+      results.innerHTML = filteredLibraryItems.map((item,index) => {
+        const poster = typeof item.poster_url === 'string' && item.poster_url.startsWith('https://image.tmdb.org/') ? item.poster_url : '';
+        const title = escapeHTML(item.title || 'Título sem nome');
+        const year = escapeHTML(releaseYear(item.release_date));
+        const rating = item.personal_rating === null || item.personal_rating === undefined ? 'Sem nota' : `${Number(item.personal_rating).toFixed(1)}/10`;
+        const posterMarkup = poster ? `<img class="library-poster" src="${escapeHTML(poster)}" alt="Pôster de ${title}" loading="lazy">` : '<span class="library-poster-fallback">🎬</span>';
+        return `<article class="library-card" data-library-index="${index}" tabindex="0" role="button" aria-label="Abrir ${title}">
+          <div class="library-poster-wrap">${posterMarkup}<span class="library-watched-tag">✓ Assistido</span><span class="library-personal-rating">${escapeHTML(rating)}</span></div>
+          <h3>${title}</h3><p>${year} · ${item.media_type === 'movie' ? 'Filme' : 'Série'}</p>
+        </article>`;
+      }).join('');
+      empty.hidden = filteredLibraryItems.length > 0;
+      if (libraryItems.length === 0) {
+        empty.querySelector('h2').textContent = 'Sua biblioteca começa com uma história.';
+        empty.querySelector('p').textContent = 'Marque um filme ou uma série como assistido para adicioná-lo aqui e registrar sua nota pessoal.';
+      } else if (filteredLibraryItems.length === 0) {
+        empty.querySelector('h2').textContent = 'Nenhum título encontrado.';
+        empty.querySelector('p').textContent = 'Experimente outro termo ou altere o filtro da biblioteca.';
+      }
+    }
+
+    function renderDiary() {
+      const results = document.getElementById('diaryResults');
+      const empty = document.getElementById('diaryEmpty');
+      const status = document.getElementById('diaryStatus');
+      if (!results || !empty) return;
+      const items = [...libraryItems].sort((a,b) => new Date(b.watched_at || 0)-new Date(a.watched_at || 0));
+      results.innerHTML = items.map((item,index) => {
+        const poster = typeof item.poster_url === 'string' && item.poster_url.startsWith('https://image.tmdb.org/') ? item.poster_url : '';
+        const image = poster ? `<img src="${escapeHTML(poster)}" alt="Pôster de ${escapeHTML(item.title)}" loading="lazy">` : '<div class="library-poster-fallback">🎬</div>';
+        const rating = item.personal_rating === null || item.personal_rating === undefined ? 'Ainda não avaliado' : `★ ${Number(item.personal_rating).toFixed(1)}/10`;
+        return `<article class="diary-entry" data-diary-index="${index}" tabindex="0" role="button" aria-label="Abrir ${escapeHTML(item.title)}">
+          ${image}<div><h3 class="diary-entry-title">${escapeHTML(item.title)}</h3><p class="diary-entry-meta">${formatWatchedDate(item.watched_at)} · ${item.media_type === 'movie' ? 'Filme' : 'Série'} · Assistido</p></div><strong class="diary-entry-rating">${escapeHTML(rating)}</strong>
+        </article>`;
+      }).join('');
+      empty.hidden = items.length > 0;
+      status.textContent = items.length ? `${items.length} registro(s) no seu diário, organizados do mais recente ao mais antigo.` : 'Suas primeiras experiências aparecerão aqui.';
+    }
+
+    function renderStatistics() {
+      const watched = document.getElementById('statWatched');
+      const rated = document.getElementById('statRated');
+      const average = document.getElementById('statAverage');
+      const ratings = libraryItems.map(item => item.personal_rating).filter(value => value !== null && value !== undefined && Number.isFinite(Number(value))).map(Number);
+      if (watched) watched.textContent = String(libraryItems.length);
+      if (rated) rated.textContent = String(ratings.length);
+      if (average) average.textContent = ratings.length ? (ratings.reduce((sum,value) => sum + value,0)/ratings.length).toFixed(1) : '—';
+    }
+
+    function updateTrackerPanel(item) {
+      const existing = findLibraryItem(item);
+      const markButton = document.getElementById('markWatchedBtn');
+      const removeButton = document.getElementById('removeWatchedBtn');
+      const ratingEditor = document.getElementById('ratingEditor');
+      const slider = document.getElementById('personalRatingSlider');
+      const ratingValue = document.getElementById('personalRatingValue');
+      const dateInput = document.getElementById('watchedDate');
+      const feedback = document.getElementById('trackerFeedback');
+      const saveButton = document.getElementById('saveRatingBtn');
+      if (!markButton || !ratingEditor) return;
+      markButton.disabled = Boolean(existing);
+      markButton.textContent = existing ? '✓ Já assistido' : 'Marcar como assistido';
+      removeButton.hidden = !existing;
+      ratingEditor.hidden = !existing;
+      if (existing) {
+        const hasRating = existing.personal_rating !== null && existing.personal_rating !== undefined;
+        slider.value = hasRating ? String(existing.personal_rating) : '5';
+        ratingValue.textContent = hasRating ? `${Number(existing.personal_rating).toFixed(1)}/10` : 'Escolha de 0 a 10';
+        dateInput.value = localDateInputValue(existing.watched_at);
+        saveButton.textContent = hasRating ? 'Atualizar avaliação' : 'Salvar avaliação';
+        feedback.textContent = hasRating ? `Sua nota está registrada. Assistido em ${formatWatchedDate(existing.watched_at)}.` : `Título registrado em ${formatWatchedDate(existing.watched_at)}. Você pode adicionar uma nota agora.`;
+      } else {
+        slider.value = '5';
+        ratingValue.textContent = 'Escolha de 0 a 10';
+        dateInput.value = localDateInputValue(new Date().toISOString());
+        feedback.textContent = '';
+      }
+    }
+
+    async function handleMarkWatched() {
+      if (!currentDialogItem) return;
+      const date = document.getElementById('watchedDate');
+      const result = await persistLibraryRecord(currentDialogItem, { watched_at: dateInputToISO(date?.value) });
+      updateTrackerPanel(currentDialogItem);
+      showToast(result.cloud ? 'Título salvo na sua biblioteca.' : 'Título salvo neste navegador. A sincronização online ainda precisa ser configurada.');
+    }
+
+    async function handleRemoveWatched() {
+      if (!currentDialogItem) return;
+      const existing = findLibraryItem(currentDialogItem);
+      if (!existing) return;
+      try {
+        if (supabaseClient) {
+          const { data: sessionData } = await supabaseClient.auth.getSession();
+          const user = sessionData.session?.user;
+          if (user) {
+            const { error } = await supabaseClient.from('user_library').delete()
+              .eq('user_id', user.id)
+              .eq('tmdb_id', Number(existing.tmdb_id ?? existing.id))
+              .eq('media_type', existing.media_type);
+            if (error) throw error;
+          }
+        }
+        libraryItems = libraryItems.filter(item => libraryItemKey(item) !== libraryItemKey(existing));
+        writeLocalLibrary(libraryItems);
+        renderPersonalAreas();
+        updateTrackerPanel(currentDialogItem);
+        showToast('Título removido da sua biblioteca.');
+      } catch (error) {
+        showToast('Não foi possível remover agora. Tente novamente.');
+      }
+    }
+
+    async function handleSaveRating() {
+      if (!currentDialogItem || !findLibraryItem(currentDialogItem)) return;
+      const rating = Number(document.getElementById('personalRatingSlider').value);
+      const date = document.getElementById('watchedDate').value;
+      const result = await persistLibraryRecord(currentDialogItem, { personal_rating: rating, watched_at: dateInputToISO(date) });
+      updateTrackerPanel(currentDialogItem);
+      showToast(result.cloud ? 'Sua avaliação foi salva.' : 'Avaliação salva neste navegador. A sincronização online ainda precisa ser configurada.');
+    }
+
+    function bindPersonalLibraryControls() {
+      document.getElementById('markWatchedBtn').addEventListener('click', handleMarkWatched);
+      document.getElementById('removeWatchedBtn').addEventListener('click', handleRemoveWatched);
+      document.getElementById('saveRatingBtn').addEventListener('click', handleSaveRating);
+      document.getElementById('personalRatingSlider').addEventListener('input', event => {
+        document.getElementById('personalRatingValue').textContent = `${Number(event.target.value).toFixed(1)}/10`;
+      });
+      document.getElementById('librarySearch').addEventListener('input', renderLibrary);
+      document.getElementById('librarySort').addEventListener('change', renderLibrary);
+      document.querySelectorAll('[data-library-filter]').forEach(button => button.addEventListener('click', () => {
+        libraryFilter = button.dataset.libraryFilter;
+        document.querySelectorAll('[data-library-filter]').forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        renderLibrary();
+      }));
+      document.getElementById('libraryResults').addEventListener('click', event => {
+        const card = event.target.closest('[data-library-index]');
+        if (card) openCatalogDialog(filteredLibraryItems[Number(card.dataset.libraryIndex)]);
+      });
+      document.getElementById('libraryResults').addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const card = event.target.closest('[data-library-index]');
+        if (card) { event.preventDefault(); openCatalogDialog(filteredLibraryItems[Number(card.dataset.libraryIndex)]); }
+      });
+      document.getElementById('diaryResults').addEventListener('click', event => {
+        const card = event.target.closest('[data-diary-index]');
+        if (card) openCatalogDialog(libraryItems[Number(card.dataset.diaryIndex)]);
+      });
+      document.getElementById('diaryResults').addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const card = event.target.closest('[data-diary-index]');
+        if (card) { event.preventDefault(); openCatalogDialog(libraryItems[Number(card.dataset.diaryIndex)]); }
+      });
+    }
 
     function showToast(message) {
       toast.textContent = message;
@@ -823,6 +1274,7 @@
 
     function openCatalogDialog(item) {
       if (!item) return;
+      currentDialogItem = item;
       const isMovie = item.media_type === 'movie';
       const poster = typeof item.poster_url === 'string' && item.poster_url.startsWith('https://image.tmdb.org/') ? item.poster_url : '';
       const backdrop = typeof item.backdrop_url === 'string' && item.backdrop_url.startsWith('https://image.tmdb.org/') ? item.backdrop_url : '';
@@ -838,6 +1290,7 @@
       backdropEl.style.backgroundImage = backdrop
         ? `linear-gradient(0deg, var(--surface) 0%, rgba(0,0,0,.08) 100%), url("${backdrop}")`
         : '';
+      updateTrackerPanel(item);
       catalogDialog.showModal();
     }
 
@@ -860,14 +1313,8 @@
 
     loadPopular('multi');
 
-    document.querySelectorAll('.subnav button').forEach(button => {
-      button.addEventListener('click', () => {
-        const group = button.parentElement;
-        group.querySelectorAll('button').forEach(el => el.classList.remove('active'));
-        button.classList.add('active');
-        showToast('Sua biblioteca será conectada ao perfil na próxima etapa.');
-      });
-    });
+    bindPersonalLibraryControls();
+    hydrateLibrary();
   </script>
 </body>
 </html>

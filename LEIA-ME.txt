@@ -1,24 +1,34 @@
-MEU CINEMA V1.2
+MEU CINEMA V1.3 — ASSISTIR E AVALIAR
 
-O QUE MUDA
-- A página inicial passa a exibir uma fileira horizontal de títulos do TMDB em “Mais populares”.
-- Filtros Todos, Filmes e Séries.
-- Pôsteres, ano, nota e abertura dos detalhes ao selecionar um título.
-- Rolagem horizontal por toque no celular e setas no desktop.
-- A aba Explorar e sua pesquisa existente são preservadas.
+O QUE ENTROU
+- Botão “Marcar como assistido” nas páginas de detalhes de filmes e séries.
+- Registro da data em que assistiu.
+- Avaliação pessoal de 0 a 10, em incrementos de 0,5.
+- Possibilidade de remover um título da biblioteca.
+- Biblioteca com pesquisa, filtros de filmes/séries e ordenação.
+- Diário com os títulos registrados.
+- Estatísticas pessoais de títulos assistidos, títulos avaliados e nota média.
+- Armazenamento local como fallback, com aviso explícito.
+- Integração opcional com Supabase Auth anônimo + tabela com RLS.
+
+IMPORTANTE SOBRE A SINCRONIZAÇÃO
+O site V1.3 está preparado para salvar no Supabase usando uma sessão anônima. Para ativar a sincronização online, é necessário concluir os dois passos abaixo no painel do Supabase:
+
+1. Authentication > Sign In / Providers (ou Authentication > Settings): habilitar Anonymous Sign-Ins.
+2. SQL Editor > New query: executar todo o conteúdo de supabase-user-library-v1.3.sql.
+
+Depois, publique o index.html no GitHub Pages. Não é necessário atualizar a Edge Function tmdb-search nesta versão: a pesquisa de catálogo permanece igual. O token TMDB continua somente nos Secrets da Edge Function.
+
+SEM A CONFIGURAÇÃO DO SUPABASE
+O botão continua funcionando e salva os registros no armazenamento local deste navegador. O site mostra uma mensagem dizendo que os dados estão neste dispositivo; não afirma que estão sincronizados. Dados locais não acompanham o usuário em outros dispositivos e podem ser perdidos se os dados do navegador forem apagados.
+
+SOBRE A CONTA ANÔNIMA
+O Supabase cria uma identidade temporária sem pedir e-mail ou senha. A sessão permanece neste navegador; se a pessoa limpar os dados do navegador, sair da sessão ou trocar de dispositivo, não conseguirá recuperar essa identidade automaticamente. Antes de lançar amplamente, configure proteção contra abuso/CAPTCHA e implemente a conversão para uma conta permanente.
 
 PUBLICAÇÃO
-1. Atualize o index.html na raiz do repositório do GitHub Pages.
-2. No Supabase, abra Edge Functions > tmdb-search > Code.
-3. Substitua o conteúdo de index.ts pelo arquivo supabase/functions/tmdb-search/index.ts deste pacote.
-4. Clique em Deploy updates. Mantenha o secret TMDB_READ_ACCESS_TOKEN.
-5. Não altere a chave publicável já configurada no index.html.
+1. No Supabase, habilite Anonymous Sign-Ins e execute o SQL acima.
+2. No GitHub, substitua o index.html da raiz pelo index.html deste pacote e faça commit na branch principal.
+3. Abra o Meu Cinema, selecione um filme em Explorar ou Mais populares, clique em “Marcar como assistido” e depois salve uma nota.
+4. Confira o resultado em Biblioteca, Diário e Estatísticas.
 
-A FUNÇÃO
-- mode: "search" mantém a pesquisa já existente.
-- mode: "popular" acrescenta a vitrine inicial.
-- type: "multi" usa /trending/all/week para ordenar filmes e séries em uma lista combinada.
-- type: "movie" usa /movie/popular.
-- type: "tv" usa /tv/popular.
-
-Observação: a vitrine depende da atualização da Edge Function e do index.html. Publique primeiro a função no Supabase e depois o HTML no GitHub Pages.
+A FUNÇÃO TMDB-SEARCH NÃO PRECISA SER ATUALIZADA PARA ESTA VERSÃO.

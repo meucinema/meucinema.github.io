@@ -1,32 +1,28 @@
-MEU CINEMA V1.5
+# Meu Cinema V1.6 — Login com Google
 
-O QUE MUDOU
-- Filmes: data e horário registrados automaticamente ao marcar como assistido; não há campo de data manual.
-- Séries: cada episódio assistido pode receber nota própria de 0 a 10, em intervalos de 0,5.
-- A nota geral da série é a média das notas dos episódios avaliados. Episódios sem nota são ignorados.
-- Editar ou remover a nota de um episódio recalcula a média automaticamente.
-- A média aparece no detalhe da série e na biblioteca.
-- Marcar uma temporada/série como concluída preserva notas e datas já registradas nos episódios.
-- O diário mostra a nota de cada episódio quando houver avaliação.
+## Arquivo do site
+Envie `index.html` para a raiz do repositório GitHub Pages, substituindo o arquivo anterior.
 
-ARQUIVOS
-- index.html: site atualizado para publicar no GitHub Pages.
-- supabase-episode-ratings-v1.5.sql: migração para quem já instalou o banco V1.4.
-- supabase-setup-v1.5.sql: configuração completa para um projeto Supabase novo.
-- tmdb-search-index.ts: função TMDB V1.4, sem alterações nesta atualização.
+## O que mudou
+- Login com Google no cabeçalho, com estado de conta conectada e opção de sair.
+- Autenticação feita pelo Supabase (o projeto já usa Supabase para biblioteca e progresso).
+- Tentativa de vincular a conta Google à sessão anônima atual para manter o mesmo usuário e seus registros.
+- Se o Google já pertencer a outra conta Supabase, importa filmes, séries e episódios do visitante sem substituir itens já existentes nessa conta.
+- Sessão persistente com PKCE e sincronização da biblioteca, avaliações e progresso.
+- Estado local de contas isolado para evitar misturar dados depois de sair ou trocar de conta.
+- Layout do botão responsivo para desktop e celular.
 
-INSTALAÇÃO — PROJETO QUE JÁ ESTÁ NA V1.4
-1. Abra Supabase > SQL Editor > New query.
-2. Cole e execute supabase-episode-ratings-v1.5.sql.
-3. Não é necessário atualizar a Edge Function tmdb-search.
-4. No GitHub, substitua o index.html pelo index.html deste pacote e faça commit na branch principal.
-5. Faça um teste: pesquise uma série, marque um episódio como assistido e atribua uma nota.
+## Configuração obrigatória no Supabase e Google Cloud
+1. No Supabase, abra Authentication → Sign In / Providers → Google e ative o provedor.
+2. No Google Cloud Console, crie um OAuth Client ID do tipo Web application.
+3. Em Authorized JavaScript origins, informe a origem do site (por exemplo `https://meucinema.github.io`).
+4. Em Authorized redirect URIs, informe exatamente o callback exibido pelo Supabase. Para este projeto, normalmente será `https://xnwppgytliifbanugvfn.supabase.co/auth/v1/callback`; confirme o valor na tela do provedor Google do Supabase.
+5. Copie o Client ID e o Client Secret do Google para os campos correspondentes do provedor Google no Supabase. Nunca coloque o Client Secret no HTML.
+6. Em Authentication → URL Configuration → Redirect URLs, autorize o endereço completo do site publicado. O código usa a URL atual do arquivo/página para retornar após o login.
+7. Para manter o mesmo `user_id` da sessão visitante, habilite Anonymous Sign-Ins e Manual Identity Linking no Supabase. Caso o e-mail Google já esteja associado a uma conta Supabase, a atualização importa apenas os itens ainda ausentes na conta de destino.
 
-PROJETO NOVO
-- Use supabase-setup-v1.5.sql como configuração completa do banco, em vez dos SQL de versões anteriores.
+## Banco de dados
+A V1.6 não exige uma tabela nova para autenticação. Ela utiliza as tabelas existentes `user_library`, `user_series_progress` e `user_episode_progress`, com as políticas RLS que limitam os registros ao `auth.uid()`. Para usar todas as funcionalidades de notas por episódio, o banco deve estar na configuração V1.5 (incluindo a coluna `personal_rating` de `user_episode_progress`). Não execute novamente scripts que removem ou recriam dados; aplique apenas a migração V1.5 aditiva caso ainda não tenha aplicado.
 
-OBSERVAÇÕES
-- A coluna antiga user_series_progress.personal_rating é mantida para compatibilidade, mas a interface não a utiliza mais.
-- A coluna user_episode_progress.personal_rating guarda a nota individual de cada episódio.
-- watched_at é definido automaticamente no momento do registro e fica disponível para organizar os ciclos anuais e retrospectivas.
-- A sincronização online depende da autenticação anônima e das políticas RLS já configuradas no Supabase.
+## Importante
+O botão só concluirá o login depois que o provedor Google for configurado no Google Cloud e no Supabase. O Client Secret fica apenas no painel do Supabase. A chave publishable existente pode permanecer no frontend.

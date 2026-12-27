@@ -1,0 +1,28 @@
+MEU CINEMA V1.8 — PERFIL E FAVORITOS
+
+ARQUIVOS
+- index.html: site atualizado (substitui o index.html atual no GitHub).
+- supabase-profile-v1.8.sql: migração aditiva para criar a tabela de perfis.
+
+O QUE MUDOU
+1. Página de perfil com cabeçalho cinematográfico, avatar da conta Google, nome, @usuário e biografia.
+2. Edição de nome, usuário, biografia e opção para publicar/privar o perfil.
+3. Escolha de até cinco favoritos entre filmes e séries que já estejam na biblioteca. A ordem escolhida é preservada.
+4. Estatísticas agregadas: filmes, episódios, média das notas e total de avaliações.
+5. Perfis públicos têm link compartilhável no formato ?perfil=nome-de-usuario.
+6. O perfil público mostra apenas apresentação, favoritos e estatísticas agregadas. Não expõe o Diário, as datas assistidas nem os registros individuais.
+7. Dados do perfil sincronizados pelo Supabase; há cópia local para manter a edição disponível durante instabilidade.
+
+INSTALAÇÃO
+1. Abra o painel do Supabase do projeto Meu Cinema.
+2. Vá a SQL Editor > New query.
+3. Abra supabase-profile-v1.8.sql, copie o conteúdo e execute uma única vez. A migração não apaga nem modifica as tabelas da biblioteca ou dos episódios.
+4. No GitHub, substitua o index.html pelo Meu-Cinema-V1.8.html renomeado para index.html.
+5. Aguarde a publicação do GitHub Pages e atualize o site.
+
+IMPORTANTE
+- O perfil é privado por padrão. A pessoa precisa entrar com Google para ativar a publicação.
+- O avatar usa a foto fornecida pelo Google; não há upload de foto personalizada nesta versão.
+- Os cinco favoritos são escolhidos da biblioteca já registrada. Para adicionar um título aos favoritos, primeiro adicione-o à biblioteca.
+- O login Google e as funcionalidades anteriores da V1.7 foram preservados.
+- A publicação do perfil é opcional e pode ser desativada a qualquer momento.

@@ -1,12 +1,24 @@
-MEU CINEMA V1.1 — CATÁLOGO CONECTADO
+MEU CINEMA V1.2
 
-Para publicar no GitHub Pages:
-1. Substitua o index.html da raiz do repositório por este arquivo.
-2. Faça commit na branch principal (main/principal).
-3. Aguarde o GitHub Pages atualizar.
+O QUE MUDA
+- A página inicial passa a exibir uma fileira horizontal de títulos do TMDB em “Mais populares”.
+- Filtros Todos, Filmes e Séries.
+- Pôsteres, ano, nota e abertura dos detalhes ao selecionar um título.
+- Rolagem horizontal por toque no celular e setas no desktop.
+- A aba Explorar e sua pesquisa existente são preservadas.
 
-A pesquisa da página Explorar chama a Supabase Edge Function:
-/functions/v1/tmdb-search
+PUBLICAÇÃO
+1. Atualize o index.html na raiz do repositório do GitHub Pages.
+2. No Supabase, abra Edge Functions > tmdb-search > Code.
+3. Substitua o conteúdo de index.ts pelo arquivo supabase/functions/tmdb-search/index.ts deste pacote.
+4. Clique em Deploy updates. Mantenha o secret TMDB_READ_ACCESS_TOKEN.
+5. Não altere a chave publicável já configurada no index.html.
 
-O token do TMDB continua guardado no segredo TMDB_READ_ACCESS_TOKEN do Supabase.
-A chave sb_publishable é pública e foi incluída no frontend para identificar o projeto.
+A FUNÇÃO
+- mode: "search" mantém a pesquisa já existente.
+- mode: "popular" acrescenta a vitrine inicial.
+- type: "multi" usa /trending/all/week para ordenar filmes e séries em uma lista combinada.
+- type: "movie" usa /movie/popular.
+- type: "tv" usa /tv/popular.
+
+Observação: a vitrine depende da atualização da Edge Function e do index.html. Publique primeiro a função no Supabase e depois o HTML no GitHub Pages.

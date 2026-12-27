@@ -1,0 +1,48 @@
+MEU CINEMA V1.9 — PERFIL COM ESTATISTICAS PERMANENTES
+
+O QUE MUDA
+- Remove a aba independente "Estatísticas" da navegação.
+- Mantém o Diário como registro das sessões e a Retrospectiva como análise anual.
+- Adiciona ao Perfil seis indicadores permanentes, somando os anos arquivados:
+  1. Dias seguidos assistindo (sequência atual; considera hoje ou ontem como o último dia ativo).
+  2. Séries vistas (séries com pelo menos um episódio marcado como assistido).
+  3. Episódios vistos (episódios registrados individualmente).
+  4. Filmes assistidos (títulos únicos na biblioteca).
+  5. Tempo assistido em séries (soma da duração dos episódios com runtime conhecido).
+  6. Tempo assistido em filmes (soma da duração dos filmes com runtime conhecido).
+- O perfil público recebe somente esses totais agregados; o Diário e as datas individuais continuam privados.
+- Durações ausentes não são estimadas. O Perfil informa quantos registros têm duração disponível.
+- Filmes novos passam a salvar a duração retornada pelos detalhes do TMDB. Ao abrir o Perfil, a plataforma também tenta preencher durações ausentes dos filmes/episódios antigos.
+
+ORDEM DE INSTALACAO
+1) SUPABASE — MIGRACAO DO BANCO
+   - Abra o projeto Supabase do Meu Cinema.
+   - Entre em SQL Editor > New query.
+   - Abra supabase-runtime-v1.9.sql, copie todo o conteúdo, cole e clique em Run.
+   - A migração apenas adiciona a coluna runtime na tabela user_library. Não apaga dados.
+
+2) SUPABASE — ATUALIZAR A EDGE FUNCTION TMDB-SEARCH
+   - Abra Edge Functions > tmdb-search.
+   - Substitua o código atual pelo conteúdo de tmdb-search-index-v1.9.ts.
+   - Clique em Deploy / Deploy updates.
+   - Mantenha o secret TMDB_READ_ACCESS_TOKEN que já está configurado; não o coloque no código.
+   - Essa atualização adiciona a ação movie_details, necessária para obter a duração dos filmes sem expor o token no navegador.
+
+3) GITHUB PAGES — PUBLICAR O SITE
+   - No pacote, renomeie Meu-Cinema-V1.9.html para index.html.
+   - Substitua o index.html atual no repositório GitHub do Meu Cinema.
+   - Aguarde o GitHub Pages publicar e abra o site novamente.
+
+OBSERVACOES SOBRE OS NUMEROS
+- O ciclo anual continua preservado. O Perfil soma o histórico de todos os anos; a Retrospectiva continua separada por ano.
+- A sequência é calculada por datas locais do navegador. Se não houve atividade hoje nem ontem, ela aparece como zero.
+- Séries vistas contam apenas quando existe pelo menos um episódio marcado como assistido; adicionar uma série sem assistir episódios não aumenta esse total.
+- Filmes são contados como títulos únicos, não como rewatch/sessões repetidas.
+- Tempo de exibição é a soma dos runtimes informados pelo TMDB para os filmes e episódios registrados. Quando um runtime não está no catálogo, ele não é inventado nem somado.
+- Para perfis públicos já existentes, os novos agregados serão publicados automaticamente quando o dono abrir o Perfil no site atualizado.
+
+VALIDACAO
+- O JavaScript embutido foi verificado com Node.js.
+- A estrutura HTML foi verificada.
+- O pacote ZIP foi testado quanto à integridade.
+- A sincronização em produção depende de executar o SQL e publicar a Edge Function e o HTML, conforme os passos acima.

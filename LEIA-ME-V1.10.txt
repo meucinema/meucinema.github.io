@@ -1,0 +1,27 @@
+MEU CINEMA V1.10 — FILEIRAS DA PÁGINA INICIAL
+
+O que mudou
+- Mantida a fileira Mais populares, com filtros Todos / Filmes / Séries.
+- Adicionada Vencedores do Oscar, com filmes premiados nas cerimônias de 2024, 2025 e 2026.
+- Adicionada Animações populares, com filmes e séries do gênero Animação (TMDB genre 16).
+- Adicionada Maiores notas, com filmes e séries avaliados em pelo menos 7,5 e com pelo menos 500 votos.
+- As quatro fileiras usam pôsteres/dados do catálogo TMDB, cartões clicáveis e rolagem horizontal com setas no desktop.
+
+INSTALAÇÃO
+1. Abra Supabase > Edge Functions > tmdb-search.
+2. Substitua o código pelo conteúdo de tmdb-search-index-v1.10.ts e publique/deploy a função. Não é necessário alterar o segredo TMDB_READ_ACCESS_TOKEN.
+3. Substitua o index.html no repositório GitHub pelo conteúdo de Meu-Cinema-V1.10.html (renomeie o arquivo para index.html).
+4. Aguarde o GitHub Pages publicar e recarregue o site.
+
+BANCO
+Não há migração SQL nesta versão. O banco e a autenticação Google da versão anterior são preservados.
+
+OBSERVAÇÃO SOBRE O OSCAR
+A API TMDB não oferece um filtro oficial que identifique de forma completa e verificável todos os vencedores de cada categoria do Oscar. Por isso, esta versão usa uma seleção curada de filmes vencedores em categorias das cerimônias de 2024, 2025 e 2026, consultando seus dados e pôsteres no TMDB. A lista deve ser ampliada/atualizada após cada nova cerimônia da Academia. A curadoria atual considera filmes premiados em diferentes categorias, não apenas Melhor Filme.
+
+FONTES DE CURADORIA
+- 2024: https://www.oscars.org/oscars/ceremonies/2024
+- 2025: https://www.oscars.org/oscars/ceremonies/2025
+- 2026: https://www.oscars.org/oscars/ceremonies/2026
+
+A fileira Maiores notas utiliza vote_average >= 7.5 e vote_count >= 500 para evitar que títulos com pouquíssimos votos apareçam no topo.

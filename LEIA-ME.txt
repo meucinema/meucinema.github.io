@@ -1,34 +1,45 @@
-MEU CINEMA V1.3 — ASSISTIR E AVALIAR
+MEU CINEMA V1.4 — PROGRESSO DE SÉRIES POR EPISÓDIO
 
-O QUE ENTROU
-- Botão “Marcar como assistido” nas páginas de detalhes de filmes e séries.
-- Registro da data em que assistiu.
-- Avaliação pessoal de 0 a 10, em incrementos de 0,5.
-- Possibilidade de remover um título da biblioteca.
-- Biblioteca com pesquisa, filtros de filmes/séries e ordenação.
-- Diário com os títulos registrados.
-- Estatísticas pessoais de títulos assistidos, títulos avaliados e nota média.
-- Armazenamento local como fallback, com aviso explícito.
-- Integração opcional com Supabase Auth anônimo + tabela com RLS.
+O QUE MUDA
+- Filmes continuam com botão único “Marcar como assistido” e nota pessoal de 0 a 10.
+- Séries deixam de usar o mesmo botão dos filmes.
+- Ao abrir uma série, o site carrega temporadas e episódios reais do TMDB.
+- Cada episódio tem seu próprio botão “Marcar assistido” / “Assistido”.
+- É possível concluir uma temporada inteira ou todos os episódios da série.
+- A série pode receber uma nota geral de 0 a 10, separada do progresso dos episódios.
+- Biblioteca mostra progresso de episódios; Diário registra episódios individualmente.
 
-IMPORTANTE SOBRE A SINCRONIZAÇÃO
-O site V1.3 está preparado para salvar no Supabase usando uma sessão anônima. Para ativar a sincronização online, é necessário concluir os dois passos abaixo no painel do Supabase:
+ATUALIZAÇÕES NECESSÁRIAS
+Esta versão precisa de uma migração SQL e de uma atualização da Edge Function para consultar temporadas/episódios. Faça nesta ordem:
 
-1. Authentication > Sign In / Providers (ou Authentication > Settings): habilitar Anonymous Sign-Ins.
-2. SQL Editor > New query: executar todo o conteúdo de supabase-user-library-v1.3.sql.
+1. SUPABASE SQL
+   - Abra SQL Editor > New query.
+   - Cole todo o arquivo supabase-setup-v1.4.sql.
+   - Execute uma vez.
+   - Ele cria (ou mantém) a biblioteca de filmes, cria user_series_progress e user_episode_progress, ativa RLS e migra as séries antigas da tabela user_library para acompanhamento por episódio. As notas existentes são preservadas; nenhum episódio será marcado como assistido automaticamente.
 
-Depois, publique o index.html no GitHub Pages. Não é necessário atualizar a Edge Function tmdb-search nesta versão: a pesquisa de catálogo permanece igual. O token TMDB continua somente nos Secrets da Edge Function.
+2. EDGE FUNCTION
+   - Abra Edge Functions > tmdb-search > Code > index.ts.
+   - Substitua todo o conteúdo pelo arquivo tmdb-search-index-v1.4.ts.
+   - Deploy updates.
+   - Mantenha o secret TMDB_READ_ACCESS_TOKEN.
+   - A função passa a suportar action=tv_details e action=tv_season, além de manter pesquisa e populares.
 
-SEM A CONFIGURAÇÃO DO SUPABASE
-O botão continua funcionando e salva os registros no armazenamento local deste navegador. O site mostra uma mensagem dizendo que os dados estão neste dispositivo; não afirma que estão sincronizados. Dados locais não acompanham o usuário em outros dispositivos e podem ser perdidos se os dados do navegador forem apagados.
+3. GITHUB PAGES
+   - Substitua o index.html da raiz pelo index.html deste pacote.
+   - Faça commit na branch principal.
 
-SOBRE A CONTA ANÔNIMA
-O Supabase cria uma identidade temporária sem pedir e-mail ou senha. A sessão permanece neste navegador; se a pessoa limpar os dados do navegador, sair da sessão ou trocar de dispositivo, não conseguirá recuperar essa identidade automaticamente. Antes de lançar amplamente, configure proteção contra abuso/CAPTCHA e implemente a conversão para uma conta permanente.
+4. TESTES
+   - Pesquise uma série e abra os detalhes.
+   - Confira se temporadas e episódios carregam.
+   - Marque um episódio e confirme o progresso.
+   - Marque uma temporada como concluída.
+   - Teste “Concluir série inteira” em uma série curta.
+   - Abra Biblioteca e Diário para conferir os registros.
 
-PUBLICAÇÃO
-1. No Supabase, habilite Anonymous Sign-Ins e execute o SQL acima.
-2. No GitHub, substitua o index.html da raiz pelo index.html deste pacote e faça commit na branch principal.
-3. Abra o Meu Cinema, selecione um filme em Explorar ou Mais populares, clique em “Marcar como assistido” e depois salve uma nota.
-4. Confira o resultado em Biblioteca, Diário e Estatísticas.
-
-A FUNÇÃO TMDB-SEARCH NÃO PRECISA SER ATUALIZADA PARA ESTA VERSÃO.
+OBSERVAÇÕES
+- O token TMDB continua somente nos Secrets do Supabase.
+- A Publishable key pode permanecer no frontend.
+- O frontend mantém fallback local caso o banco não esteja configurado, mas a sincronização entre dispositivos exige Supabase Auth e a migração SQL.
+- A autenticação anônima precisa estar habilitada no Supabase para guardar registros associados a uma sessão.
+- TMDB pode não ter imagem, sinopse, duração ou data para todos os episódios; o layout mantém um estado alternativo.

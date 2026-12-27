@@ -348,7 +348,6 @@
     }
 
     /* Meu Cinema V1.3 — biblioteca pessoal e avaliações */
-    .empty-state[hidden] { display:none !important; }
     .personal-tracker { margin: 0 26px 22px; padding: 19px 20px; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb,var(--surface-2) 72%,transparent); }
     .tracker-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
     .tracker-heading .eyebrow { margin-bottom:5px; font-size:8px; }
@@ -407,6 +406,45 @@
       .library-toolbar .library-sort { flex:1; }
     }
     @media (max-width:390px) { .library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+
+    /* Meu Cinema V1.4 — séries acompanhadas por episódio */
+    .series-tracker-heading { align-items:flex-start; }
+    .tracker-helper { margin:7px 0 0; max-width:520px; color:var(--muted); font-size:10px; line-height:1.65; }
+    .series-progress-block { margin:19px 0 17px; padding:14px 15px; border:1px solid var(--line); border-radius:13px; background:var(--surface-2); }
+    .series-progress-label { display:flex; justify-content:space-between; gap:12px; margin-bottom:9px; color:var(--text-soft); font-size:10px; }
+    .series-progress-label span { color:var(--rose); font-weight:850; }
+    .series-progress-track { height:7px; overflow:hidden; border-radius:99px; background:var(--line); }
+    .series-progress-track span { display:block; width:0; height:100%; border-radius:99px; background:var(--rose); transition:width .25s ease; }
+    .season-toolbar { display:flex; align-items:center; gap:10px; margin:15px 0; flex-wrap:wrap; }
+    .season-toolbar label { color:var(--text-soft); font-size:10px; font-weight:800; }
+    .season-toolbar select { min-width:150px; }
+    .season-toolbar .button { min-height:36px; padding:8px 12px; }
+    .episode-list { display:grid; gap:9px; }
+    .episode-card { display:grid; grid-template-columns:108px minmax(0,1fr) auto; align-items:center; gap:13px; padding:10px; border:1px solid var(--line); border-radius:13px; background:var(--surface); }
+    .episode-still { display:block; width:108px; aspect-ratio:16/9; object-fit:cover; border-radius:8px; background:var(--surface-2); }
+    .episode-still-fallback { display:grid; width:108px; aspect-ratio:16/9; place-items:center; border-radius:8px; color:var(--muted); background:var(--surface-2); }
+    .episode-number { margin:0 0 4px; color:var(--rose); font-size:8px; font-weight:900; letter-spacing:1px; text-transform:uppercase; }
+    .episode-name { margin:0 0 4px; color:var(--text); font-size:11px; font-weight:850; }
+    .episode-overview { display:-webkit-box; margin:0; overflow:hidden; color:var(--muted); font-size:9px; line-height:1.55; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .episode-meta { margin-top:5px; color:var(--muted); font-size:8px; }
+    .episode-toggle { min-width:112px; padding:9px 11px; border:1px solid var(--line); border-radius:9px; color:var(--text-soft); background:var(--surface-2); font-size:9px; font-weight:850; cursor:pointer; }
+    .episode-toggle.is-watched { border-color:color-mix(in srgb,var(--success) 30%,var(--line)); color:var(--success); background:color-mix(in srgb,var(--success) 8%,var(--surface)); }
+    .episode-loading,.episode-message { padding:22px 12px; border:1px dashed var(--line); border-radius:12px; color:var(--muted); font-size:10px; text-align:center; line-height:1.6; }
+    .series-rating-box { margin-top:20px; padding-top:17px; border-top:1px solid var(--line); }
+    .series-rating-box > .button { margin-top:12px; }
+    .series-rating-box .tracker-feedback { margin-top:10px; }
+    .library-series-progress { margin:4px 0 0; color:var(--muted); font-size:8px; }
+    @media (max-width:760px) {
+      .series-tracker-heading { flex-direction:column; }
+      .series-tracker-heading > .button { width:100%; }
+      .season-toolbar { align-items:stretch; }
+      .season-toolbar label { width:100%; }
+      .season-toolbar select,.season-toolbar .button { flex:1; min-width:0; }
+      .episode-card { grid-template-columns:84px minmax(0,1fr); gap:10px; }
+      .episode-still,.episode-still-fallback { width:84px; }
+      .episode-toggle { grid-column:2; justify-self:start; min-width:120px; }
+    }
 
   </style>
 </head>
@@ -534,7 +572,7 @@
       <!-- ESTATÍSTICAS -->
       <section class="page" id="page-estatisticas" aria-labelledby="statsTitle">
         <div class="page-heading"><div><p class="eyebrow">Seu ano em perspectiva</p><h1 id="statsTitle">Estatísticas</h1><p class="lead">Descubra seus hábitos, gêneros favoritos, horas assistidas e como seu universo audiovisual evolui.</p></div><div class="heading-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m3 7 5-3 5 5 7-6"/></svg></div></div>
-        <div class="stat-row"><div class="stat-card"><span class="stat-number" id="statWatched">0</span><span class="stat-label">Títulos assistidos</span><span class="stat-hint">Filmes e séries únicos</span></div><div class="stat-card"><span class="stat-number" id="statRated">0</span><span class="stat-label">Títulos avaliados</span><span class="stat-hint">Com nota pessoal</span></div><div class="stat-card"><span class="stat-number" id="statAverage">—</span><span class="stat-label">Sua nota média</span><span class="stat-hint">Escala de 0 a 10</span></div></div>
+        <div class="stat-row"><div class="stat-card"><span class="stat-number" id="statWatched">0</span><span class="stat-label">Filmes assistidos</span><span class="stat-hint">Títulos únicos</span></div><div class="stat-card"><span class="stat-number" id="statRated">0</span><span class="stat-label">Episódios assistidos</span><span class="stat-hint">Marcados individualmente</span></div><div class="stat-card"><span class="stat-number" id="statAverage">—</span><span class="stat-label">Sua nota média</span><span class="stat-hint">Escala de 0 a 10</span></div></div>
         <div class="section"><div class="content-grid"><article class="empty-panel"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-7"/></svg></div><div><h3>Seu ritmo ao longo do ano</h3><p>Gráficos mensais serão construídos a partir das sessões registradas.</p></div></article><article class="empty-panel"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><div><h3>Seus gostos em destaque</h3><p>Gêneros, décadas, países e notas ganharão forma conforme sua biblioteca crescer.</p></div></article></div></div>
       </section>
 
@@ -546,7 +584,7 @@
       </section>
     </main>
 
-    <footer class="footer"><span><strong>MEU CINEMA</strong> · Seu universo audiovisual.</span><span>Catálogo e biblioteca pessoal · V1.3</span></footer>
+    <footer class="footer"><span><strong>MEU CINEMA</strong> · Seu universo audiovisual.</span><span>Catálogo e progresso por episódio · V1.4</span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog class="catalog-dialog" id="catalogDialog" aria-labelledby="catalogDialogTitle">
@@ -562,23 +600,49 @@
           <p class="catalog-dialog-overview" id="catalogDialogOverview"></p>
         </div>
       </div>
-      <section class="personal-tracker" aria-labelledby="trackerTitle">
-        <div class="tracker-heading">
-          <div><p class="eyebrow">Sua biblioteca</p><h3 id="trackerTitle">Sua experiência com este título</h3></div>
-          <div class="tracker-actions">
-            <button class="button primary" type="button" id="markWatchedBtn">Marcar como assistido</button>
-            <button class="tracker-remove" type="button" id="removeWatchedBtn" hidden>Remover da biblioteca</button>
+      <section class="personal-tracker" aria-label="Registro pessoal">
+        <div id="movieTracker">
+          <div class="tracker-heading">
+            <div><p class="eyebrow">Sua biblioteca</p><h3 id="trackerTitle">Sua experiência com este filme</h3></div>
+            <div class="tracker-actions">
+              <button class="button primary" type="button" id="markWatchedBtn">Marcar como assistido</button>
+              <button class="tracker-remove" type="button" id="removeWatchedBtn" hidden>Remover da biblioteca</button>
+            </div>
+          </div>
+          <div class="rating-editor" id="ratingEditor" hidden>
+            <div class="rating-editor-heading"><label for="personalRatingSlider">Sua nota pessoal</label><strong id="personalRatingValue">Escolha de 0 a 10</strong></div>
+            <input id="personalRatingSlider" class="personal-rating-slider" type="range" min="0" max="10" step="0.5" value="5" />
+            <div class="rating-range-labels"><span>0 · Não gostei</span><span>10 · Favorito</span></div>
+            <div class="rating-editor-actions">
+              <label class="watched-date-label" for="watchedDate">Data em que assistiu<input id="watchedDate" type="date" /></label>
+              <button class="button primary" type="button" id="saveRatingBtn">Salvar avaliação</button>
+            </div>
+            <p class="tracker-feedback" id="trackerFeedback" role="status" aria-live="polite"></p>
           </div>
         </div>
-        <div class="rating-editor" id="ratingEditor" hidden>
-          <div class="rating-editor-heading"><label for="personalRatingSlider">Sua nota pessoal</label><strong id="personalRatingValue">Escolha de 0 a 10</strong></div>
-          <input id="personalRatingSlider" class="personal-rating-slider" type="range" min="0" max="10" step="0.5" value="5" />
-          <div class="rating-range-labels"><span>0 · Não gostei</span><span>10 · Favorito</span></div>
-          <div class="rating-editor-actions">
-            <label class="watched-date-label" for="watchedDate">Data em que assistiu<input id="watchedDate" type="date" /></label>
-            <button class="button primary" type="button" id="saveRatingBtn">Salvar avaliação</button>
+
+        <div id="seriesTracker" hidden>
+          <div class="tracker-heading series-tracker-heading">
+            <div><p class="eyebrow">Acompanhamento por episódio</p><h3>Seu progresso nesta série</h3><p class="tracker-helper">Marque cada episódio conforme assistir. O progresso fica separado do registro de filmes.</p></div>
+            <button class="button secondary" type="button" id="markSeriesCompleteBtn">Concluir série inteira</button>
           </div>
-          <p class="tracker-feedback" id="trackerFeedback" role="status" aria-live="polite"></p>
+          <div class="series-progress-block">
+            <div class="series-progress-label"><strong id="seriesProgressCount">0 episódios assistidos</strong><span id="seriesProgressPercent">0%</span></div>
+            <div class="series-progress-track"><span id="seriesProgressBar"></span></div>
+          </div>
+          <div class="season-toolbar">
+            <label for="seriesSeasonSelect">Temporada</label>
+            <select id="seriesSeasonSelect" class="filter-chip"><option value="">Carregando temporadas…</option></select>
+            <button class="button secondary" type="button" id="markSeasonCompleteBtn" disabled>Concluir temporada</button>
+          </div>
+          <div class="episode-list" id="episodeList"><div class="episode-loading">Carregando temporadas e episódios…</div></div>
+          <div class="series-rating-box">
+            <div class="rating-editor-heading"><label for="seriesRatingSlider">Sua nota para a série</label><strong id="seriesRatingValue">Ainda não avaliada</strong></div>
+            <input id="seriesRatingSlider" class="personal-rating-slider" type="range" min="0" max="10" step="0.5" value="5" />
+            <div class="rating-range-labels"><span>0 · Não gostei</span><span>10 · Favorita</span></div>
+            <button class="button primary" type="button" id="saveSeriesRatingBtn">Salvar nota da série</button>
+            <p class="tracker-feedback" id="seriesTrackerFeedback" role="status" aria-live="polite">A nota é da série como um todo; os episódios são marcados individualmente.</p>
+          </div>
         </div>
       </section>
       <div class="catalog-dialog-footer">Informações e imagens fornecidas pelo TMDB. Meu Cinema não é endossado nem certificado pelo TMDB.</div>
@@ -602,15 +666,34 @@
     // A biblioteca usa autenticação anônima do Supabase quando ativada e, na ausência
     // dessa configuração, mantém uma cópia local claramente identificada no navegador.
     const LIBRARY_STORAGE_KEY = 'meu-cinema-library-v1';
+    const SERIES_STORAGE_KEY = 'meu-cinema-series-v1';
+    const EPISODES_STORAGE_KEY = 'meu-cinema-episodes-v1';
     const supabaseClient = window.supabase?.createClient
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
           auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
         })
       : null;
-    let libraryItems = readLocalLibrary();
+    let libraryItems = readLocalLibrary().filter(item => item.media_type === 'movie');
+    let seriesItems = readLocalSeries();
+    let episodeItems = readLocalEpisodes();
+    // Migra entradas de series da cópia local V1.3 para o modelo de progresso por episódio.
+    const legacyLocalSeries = readLocalLibrary().filter(item => item.media_type === 'tv');
+    legacyLocalSeries.forEach(item => {
+      const key = String(item.tmdb_id ?? item.id);
+      if (!seriesItems.some(series => String(series.tmdb_id ?? series.id) === key)) {
+        seriesItems.push({ ...item, status: 'watching', legacy_rating: item.personal_rating ?? null });
+      }
+    });
+    writeLocalLibrary(libraryItems);
+    writeLocalSeries(seriesItems);
     let filteredLibraryItems = [];
     let libraryFilter = 'all';
     let currentDialogItem = null;
+    let currentSeriesDetails = null;
+    let currentSeasonEpisodes = [];
+    let activeSeasonNumber = null;
+    let seriesRequestToken = 0;
+    let seasonRequestId = 0;
     let cloudLibraryActive = false;
     let guestUserPromise = null;
 
@@ -624,6 +707,36 @@
     function writeLocalLibrary(items) {
       try { localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(items)); }
       catch { /* A biblioteca continua em memória durante esta sessão. */ }
+    }
+
+    function readLocalSeries() {
+      try { const value = JSON.parse(localStorage.getItem(SERIES_STORAGE_KEY) || '[]'); return Array.isArray(value) ? value : []; }
+      catch { return []; }
+    }
+    function writeLocalSeries(items) {
+      try { localStorage.setItem(SERIES_STORAGE_KEY, JSON.stringify(items)); } catch { /* Mantém os dados em memória. */ }
+    }
+    function readLocalEpisodes() {
+      try { const value = JSON.parse(localStorage.getItem(EPISODES_STORAGE_KEY) || '[]'); return Array.isArray(value) ? value : []; }
+      catch { return []; }
+    }
+    function writeLocalEpisodes(items) {
+      try { localStorage.setItem(EPISODES_STORAGE_KEY, JSON.stringify(items)); } catch { /* Mantém os dados em memória. */ }
+    }
+    function seriesKey(item) { return String(item.tmdb_id ?? item.id); }
+    function tmdbSeriesId(item) { return Number(item.tmdb_id ?? item.id); }
+    function episodeKey(item) { return `${item.series_tmdb_id}:${item.season_number}:${item.episode_number}`; }
+    function findSeriesItem(item) { return seriesItems.find(entry => seriesKey(entry) === seriesKey(item)) || null; }
+    function findEpisode(item) { return episodeItems.find(entry => episodeKey(entry) === episodeKey(item)) || null; }
+    function getAllLibraryDisplayItems() {
+      return [
+        ...libraryItems,
+        ...seriesItems.map(series => {
+          const episodes = episodeItems.filter(ep => String(ep.series_tmdb_id) === seriesKey(series));
+          const latest = episodes.reduce((value, ep) => !value || new Date(ep.watched_at) > new Date(value) ? ep.watched_at : value, null);
+          return { ...series, media_type:'tv', watched_at: latest || series.updated_at || series.created_at, watched_episode_count: episodes.length, status: series.status || 'watching' };
+        })
+      ];
     }
 
     function libraryItemKey(item) {
@@ -689,6 +802,7 @@
         .from('user_library')
         .select('id,user_id,tmdb_id,media_type,title,original_title,overview,release_date,poster_path,poster_url,backdrop_path,backdrop_url,tmdb_vote_average,status,personal_rating,watched_at,created_at,updated_at')
         .eq('user_id', user.id)
+        .eq('media_type', 'movie')
         .order('watched_at', { ascending: false });
       if (error) return null;
       cloudLibraryActive = true;
@@ -701,13 +815,36 @@
       return [...map.values()].sort((a,b) => new Date(b.watched_at || b.updated_at || 0) - new Date(a.watched_at || a.updated_at || 0));
     }
 
+    async function fetchCloudSeriesData() {
+      if (!supabaseClient) return null;
+      const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+      if (sessionError || !sessionData.session?.user) return null;
+      const userId = sessionData.session.user.id;
+      const [seriesResult, episodeResult] = await Promise.all([
+        supabaseClient.from('user_series_progress').select('*').eq('user_id', userId).order('updated_at', { ascending:false }),
+        supabaseClient.from('user_episode_progress').select('*').eq('user_id', userId).order('watched_at', { ascending:false })
+      ]);
+      if (seriesResult.error || episodeResult.error) return null;
+      return { series: seriesResult.data || [], episodes: episodeResult.data || [] };
+    }
+
     async function hydrateLibrary() {
-      const cloudItems = await fetchCloudLibrary();
-      if (cloudItems) {
-        libraryItems = mergeLibraryItems(cloudItems, libraryItems);
+      const [cloudMovies, cloudSeries] = await Promise.all([fetchCloudLibrary(), fetchCloudSeriesData()]);
+      if (cloudMovies) {
+        libraryItems = mergeLibraryItems(cloudMovies, libraryItems);
         writeLocalLibrary(libraryItems);
       } else {
-        libraryItems = readLocalLibrary();
+        libraryItems = readLocalLibrary().filter(item => item.media_type === 'movie');
+      }
+      if (cloudSeries) {
+        seriesItems = cloudSeries.series;
+        episodeItems = cloudSeries.episodes;
+        cloudLibraryActive = true;
+        writeLocalSeries(seriesItems);
+        writeLocalEpisodes(episodeItems);
+      } else {
+        seriesItems = readLocalSeries();
+        episodeItems = readLocalEpisodes();
       }
       renderPersonalAreas();
     }
@@ -777,9 +914,10 @@
       renderStatistics();
       const syncNote = document.getElementById('libraryStatus');
       if (syncNote) {
+        const count = getAllLibraryDisplayItems().length;
         syncNote.textContent = cloudLibraryActive
-          ? `${libraryItems.length} título(s) na sua biblioteca · sincronização com sua sessão Supabase ativa.`
-          : `${libraryItems.length} título(s) na sua biblioteca · registros salvos neste navegador nesta etapa.`;
+          ? `${count} filme(s) e série(s) na sua biblioteca · progresso sincronizado com sua sessão Supabase.`
+          : `${count} filme(s) e série(s) na biblioteca · registros guardados neste navegador nesta etapa.`;
       }
     }
 
@@ -787,31 +925,35 @@
       const results = document.getElementById('libraryResults');
       const empty = document.getElementById('libraryEmpty');
       if (!results || !empty) return;
+      const allItems = getAllLibraryDisplayItems();
       const query = (document.getElementById('librarySearch')?.value || '').trim().toLocaleLowerCase('pt-BR');
       const sort = document.getElementById('librarySort')?.value || 'recent';
-      filteredLibraryItems = libraryItems.filter(item => {
+      filteredLibraryItems = allItems.filter(item => {
         const typeMatch = libraryFilter === 'all' || item.media_type === libraryFilter;
         const queryMatch = !query || String(item.title || '').toLocaleLowerCase('pt-BR').includes(query);
         return typeMatch && queryMatch;
       });
-      if (sort === 'rating') filteredLibraryItems.sort((a,b) => (Number(b.personal_rating ?? -1) - Number(a.personal_rating ?? -1)) || new Date(b.watched_at)-new Date(a.watched_at));
+      if (sort === 'rating') filteredLibraryItems.sort((a,b) => (Number(b.personal_rating ?? -1) - Number(a.personal_rating ?? -1)) || new Date(b.watched_at || 0)-new Date(a.watched_at || 0));
       if (sort === 'az') filteredLibraryItems.sort((a,b) => String(a.title).localeCompare(String(b.title), 'pt-BR'));
-      if (sort === 'recent') filteredLibraryItems.sort((a,b) => new Date(b.watched_at || 0)-new Date(a.watched_at || 0));
+      if (sort === 'recent') filteredLibraryItems.sort((a,b) => new Date(b.watched_at || b.updated_at || 0)-new Date(a.watched_at || a.updated_at || 0));
       results.innerHTML = filteredLibraryItems.map((item,index) => {
         const poster = typeof item.poster_url === 'string' && item.poster_url.startsWith('https://image.tmdb.org/') ? item.poster_url : '';
         const title = escapeHTML(item.title || 'Título sem nome');
         const year = escapeHTML(releaseYear(item.release_date));
         const rating = item.personal_rating === null || item.personal_rating === undefined ? 'Sem nota' : `${Number(item.personal_rating).toFixed(1)}/10`;
         const posterMarkup = poster ? `<img class="library-poster" src="${escapeHTML(poster)}" alt="Pôster de ${title}" loading="lazy">` : '<span class="library-poster-fallback">🎬</span>';
+        const isMovie = item.media_type === 'movie';
+        const count = isMovie ? '' : `<p class="library-series-progress">${Number(item.watched_episode_count || 0)} episódio(s) assistido(s)${item.number_of_episodes ? ` de ${item.number_of_episodes}` : ''}</p>`;
+        const state = isMovie ? '✓ Filme assistido' : (item.status === 'completed' ? '✓ Série concluída' : 'Acompanhando');
         return `<article class="library-card" data-library-index="${index}" tabindex="0" role="button" aria-label="Abrir ${title}">
-          <div class="library-poster-wrap">${posterMarkup}<span class="library-watched-tag">✓ Assistido</span><span class="library-personal-rating">${escapeHTML(rating)}</span></div>
-          <h3>${title}</h3><p>${year} · ${item.media_type === 'movie' ? 'Filme' : 'Série'}</p>
+          <div class="library-poster-wrap">${posterMarkup}<span class="library-watched-tag">${state}</span><span class="library-personal-rating">${escapeHTML(rating)}</span></div>
+          <h3>${title}</h3><p>${year} · ${isMovie ? 'Filme' : 'Série'}</p>${count}
         </article>`;
       }).join('');
       empty.hidden = filteredLibraryItems.length > 0;
-      if (libraryItems.length === 0) {
+      if (allItems.length === 0) {
         empty.querySelector('h2').textContent = 'Sua biblioteca começa com uma história.';
-        empty.querySelector('p').textContent = 'Marque um filme ou uma série como assistido para adicioná-lo aqui e registrar sua nota pessoal.';
+        empty.querySelector('p').textContent = 'Marque um filme como assistido ou acompanhe os episódios de uma série para construir sua biblioteca.';
       } else if (filteredLibraryItems.length === 0) {
         empty.querySelector('h2').textContent = 'Nenhum título encontrado.';
         empty.querySelector('p').textContent = 'Experimente outro termo ou altere o filtro da biblioteca.';
@@ -823,30 +965,349 @@
       const empty = document.getElementById('diaryEmpty');
       const status = document.getElementById('diaryStatus');
       if (!results || !empty) return;
-      const items = [...libraryItems].sort((a,b) => new Date(b.watched_at || 0)-new Date(a.watched_at || 0));
+      const movieEntries = libraryItems.map(item => ({ ...item, diary_kind:'movie', diary_title:item.title, diary_subtitle:'Filme · Assistido', diary_date:item.watched_at }));
+      const episodeEntries = episodeItems.map(item => ({ ...item, diary_kind:'episode', diary_title:`${item.series_title || 'Série'} · T${String(item.season_number).padStart(2,'0')}E${String(item.episode_number).padStart(2,'0')}`, diary_subtitle:item.episode_name || 'Episódio assistido', diary_date:item.watched_at }));
+      const items = [...movieEntries, ...episodeEntries].sort((a,b) => new Date(b.diary_date || 0)-new Date(a.diary_date || 0));
       results.innerHTML = items.map((item,index) => {
-        const poster = typeof item.poster_url === 'string' && item.poster_url.startsWith('https://image.tmdb.org/') ? item.poster_url : '';
-        const image = poster ? `<img src="${escapeHTML(poster)}" alt="Pôster de ${escapeHTML(item.title)}" loading="lazy">` : '<div class="library-poster-fallback">🎬</div>';
-        const rating = item.personal_rating === null || item.personal_rating === undefined ? 'Ainda não avaliado' : `★ ${Number(item.personal_rating).toFixed(1)}/10`;
-        return `<article class="diary-entry" data-diary-index="${index}" tabindex="0" role="button" aria-label="Abrir ${escapeHTML(item.title)}">
-          ${image}<div><h3 class="diary-entry-title">${escapeHTML(item.title)}</h3><p class="diary-entry-meta">${formatWatchedDate(item.watched_at)} · ${item.media_type === 'movie' ? 'Filme' : 'Série'} · Assistido</p></div><strong class="diary-entry-rating">${escapeHTML(rating)}</strong>
+        const poster = typeof (item.diary_kind === 'episode' ? item.series_poster_url : item.poster_url) === 'string'
+          ? (item.diary_kind === 'episode' ? item.series_poster_url : item.poster_url) : '';
+        const image = poster && poster.startsWith('https://image.tmdb.org/')
+          ? `<img src="${escapeHTML(poster)}" alt="Imagem de ${escapeHTML(item.diary_title)}" loading="lazy">`
+          : '<div class="library-poster-fallback">🎬</div>';
+        const rating = item.diary_kind === 'movie'
+          ? (item.personal_rating == null ? 'Ainda não avaliado' : `★ ${Number(item.personal_rating).toFixed(1)}/10`)
+          : 'Episódio assistido';
+        return `<article class="diary-entry" data-diary-index="${index}" data-diary-kind="${item.diary_kind}" tabindex="0" role="button" aria-label="Abrir ${escapeHTML(item.diary_title)}">
+          ${image}<div><h3 class="diary-entry-title">${escapeHTML(item.diary_title)}</h3><p class="diary-entry-meta">${escapeHTML(item.diary_subtitle)} · ${formatWatchedDate(item.diary_date)}</p></div><strong class="diary-entry-rating">${escapeHTML(rating)}</strong>
         </article>`;
       }).join('');
       empty.hidden = items.length > 0;
-      status.textContent = items.length ? `${items.length} registro(s) no seu diário, organizados do mais recente ao mais antigo.` : 'Suas primeiras experiências aparecerão aqui.';
+      status.textContent = items.length ? `${items.length} registro(s) no diário, incluindo filmes e episódios assistidos.` : 'Suas primeiras experiências aparecerão aqui.';
+      results.dataset.diaryMap = JSON.stringify(items.map(item => ({ kind:item.diary_kind, id:item.diary_kind === 'movie' ? item.tmdb_id ?? item.id : episodeKey(item) })));
     }
 
     function renderStatistics() {
       const watched = document.getElementById('statWatched');
       const rated = document.getElementById('statRated');
       const average = document.getElementById('statAverage');
-      const ratings = libraryItems.map(item => item.personal_rating).filter(value => value !== null && value !== undefined && Number.isFinite(Number(value))).map(Number);
+      const ratings = [
+        ...libraryItems.map(item => item.personal_rating),
+        ...seriesItems.map(item => item.personal_rating)
+      ].filter(value => value !== null && value !== undefined && Number.isFinite(Number(value))).map(Number);
       if (watched) watched.textContent = String(libraryItems.length);
-      if (rated) rated.textContent = String(ratings.length);
+      if (rated) rated.textContent = String(episodeItems.length);
       if (average) average.textContent = ratings.length ? (ratings.reduce((sum,value) => sum + value,0)/ratings.length).toFixed(1) : '—';
     }
 
+    async function callTmdb(payload) {
+      const response = await fetch(TMDB_SEARCH_URL, {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', 'apikey':SUPABASE_PUBLISHABLE_KEY },
+        body:JSON.stringify({ language:'pt-BR', ...payload })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || `Falha na consulta do catálogo (${response.status}).`);
+      return data;
+    }
+
+    function seriesRecordFromItem(item, changes = {}) {
+      const existing = findSeriesItem(item);
+      return {
+        ...existing,
+        tmdb_id:Number(item.tmdb_id ?? item.id),
+        title:String(item.title || existing?.title || 'Série sem título'),
+        original_title:item.original_title || existing?.original_title || null,
+        overview:item.overview || existing?.overview || '',
+        release_date:item.release_date || existing?.release_date || null,
+        poster_path:item.poster_path || existing?.poster_path || null,
+        poster_url:item.poster_url || existing?.poster_url || null,
+        backdrop_path:item.backdrop_path || existing?.backdrop_path || null,
+        backdrop_url:item.backdrop_url || existing?.backdrop_url || null,
+        tmdb_vote_average:Number.isFinite(Number(item.tmdb_vote_average ?? item.vote_average)) ? Number(item.tmdb_vote_average ?? item.vote_average) : existing?.tmdb_vote_average ?? null,
+        number_of_episodes:changes.number_of_episodes ?? existing?.number_of_episodes ?? null,
+        number_of_seasons:changes.number_of_seasons ?? existing?.number_of_seasons ?? null,
+        personal_rating:changes.personal_rating !== undefined ? changes.personal_rating : (existing?.personal_rating ?? null),
+        status:changes.status || existing?.status || 'watching',
+        updated_at:new Date().toISOString()
+      };
+    }
+
+    async function persistSeriesRecord(item, changes = {}) {
+      const record = seriesRecordFromItem(item, changes);
+      const key = seriesKey(record);
+      const index = seriesItems.findIndex(entry => seriesKey(entry) === key);
+      if (index >= 0) seriesItems[index] = { ...seriesItems[index], ...record };
+      else seriesItems.unshift(record);
+      writeLocalSeries(seriesItems);
+      try {
+        const user = await getOrCreateGuestUser();
+        const dbRecord = { ...record, user_id:user.id };
+        delete dbRecord.id;
+        delete dbRecord.legacy_rating;
+        const { error } = await supabaseClient.from('user_series_progress').upsert(dbRecord, { onConflict:'user_id,tmdb_id' });
+        if (error) throw error;
+        cloudLibraryActive = true;
+        renderPersonalAreas();
+        return { cloud:true, record };
+      } catch (error) {
+        cloudLibraryActive = false;
+        renderPersonalAreas();
+        return { cloud:false, record, reason:error?.message || 'Não foi possível sincronizar a série.' };
+      }
+    }
+
+    function episodeRecordFromTmdb(series, episode, watchedAt = new Date().toISOString()) {
+      return {
+        series_tmdb_id:Number(series.tmdb_id ?? series.id),
+        series_title:series.title || 'Série',
+        series_poster_url:series.poster_url || null,
+        season_number:Number(episode.season_number ?? activeSeasonNumber ?? 1),
+        episode_number:Number(episode.episode_number),
+        episode_tmdb_id:episode.id == null ? null : Number(episode.id),
+        episode_name:episode.name || 'Episódio sem título',
+        episode_overview:episode.overview || '',
+        still_path:episode.still_path || null,
+        still_url:episode.still_url || null,
+        air_date:episode.air_date || null,
+        runtime:episode.runtime == null ? null : Number(episode.runtime),
+        watched_at:watchedAt
+      };
+    }
+
+    async function persistEpisodeRecords(series, records) {
+      if (!records.length) return { cloud:cloudLibraryActive };
+      const map = new Map(episodeItems.map(item => [episodeKey(item), item]));
+      records.forEach(record => map.set(episodeKey(record), record));
+      episodeItems = [...map.values()].sort((a,b) => new Date(b.watched_at || 0)-new Date(a.watched_at || 0));
+      writeLocalEpisodes(episodeItems);
+      try {
+        const user = await getOrCreateGuestUser();
+        const pending = records.map(record => ({ ...record, user_id:user.id }));
+        const { error } = await supabaseClient.from('user_episode_progress').upsert(pending, { onConflict:'user_id,series_tmdb_id,season_number,episode_number' });
+        if (error) throw error;
+        cloudLibraryActive = true;
+        await persistSeriesRecord(series, { status:'watching' });
+        renderPersonalAreas();
+        return { cloud:true };
+      } catch (error) {
+        cloudLibraryActive = false;
+        await persistSeriesRecord(series, { status:'watching' });
+        renderPersonalAreas();
+        return { cloud:false, reason:error?.message || 'Não foi possível sincronizar os episódios.' };
+      }
+    }
+
+    async function removeEpisodeRecord(record) {
+      episodeItems = episodeItems.filter(item => episodeKey(item) !== episodeKey(record));
+      writeLocalEpisodes(episodeItems);
+      try {
+        const user = await getOrCreateGuestUser();
+        const { error } = await supabaseClient.from('user_episode_progress').delete()
+          .eq('user_id', user.id)
+          .eq('series_tmdb_id', Number(record.series_tmdb_id))
+          .eq('season_number', Number(record.season_number))
+          .eq('episode_number', Number(record.episode_number));
+        if (error) throw error;
+        cloudLibraryActive = true;
+        await persistSeriesRecord(currentDialogItem, { status:'watching' });
+        renderPersonalAreas();
+        return { cloud:true };
+      } catch (error) {
+        cloudLibraryActive = false;
+        renderPersonalAreas();
+        return { cloud:false, reason:error?.message || 'Não foi possível remover o episódio.' };
+      }
+    }
+
+    function renderSeriesProgress() {
+      if (!currentDialogItem || currentDialogItem.media_type !== 'tv') return;
+      const id = String(currentDialogItem.tmdb_id ?? currentDialogItem.id);
+      const watched = episodeItems.filter(item => String(item.series_tmdb_id) === id).length;
+      const total = Number(currentSeriesDetails?.number_of_episodes ?? findSeriesItem(currentDialogItem)?.number_of_episodes ?? 0);
+      const percent = total > 0 ? Math.min(100, Math.round(watched / total * 100)) : 0;
+      document.getElementById('seriesProgressCount').textContent = `${watched} episódio(s) assistido(s)${total ? ` de ${total}` : ''}`;
+      document.getElementById('seriesProgressPercent').textContent = `${percent}%`;
+      document.getElementById('seriesProgressBar').style.width = `${percent}%`;
+      const completeButton = document.getElementById('markSeriesCompleteBtn');
+      if (completeButton) completeButton.disabled = total > 0 && watched >= total;
+    }
+
+    function renderEpisodeList(episodes) {
+      const container = document.getElementById('episodeList');
+      currentSeasonEpisodes = episodes || [];
+      if (!episodes?.length) {
+        container.innerHTML = '<div class="episode-message">Esta temporada ainda não possui episódios disponíveis no catálogo.</div>';
+        document.getElementById('markSeasonCompleteBtn').disabled = true;
+        return;
+      }
+      const seriesId = String(currentDialogItem.tmdb_id ?? currentDialogItem.id);
+      let watchedInSeason = 0;
+      container.innerHTML = episodes.map(episode => {
+        const progressRecord = episodeItems.find(item => String(item.series_tmdb_id) === seriesId && Number(item.season_number) === Number(activeSeasonNumber) && Number(item.episode_number) === Number(episode.episode_number));
+        const isWatched = Boolean(progressRecord);
+        if (isWatched) watchedInSeason++;
+        const still = typeof episode.still_url === 'string' && episode.still_url.startsWith('https://image.tmdb.org/') ? `<img class="episode-still" src="${escapeHTML(episode.still_url)}" alt="Imagem de ${escapeHTML(episode.name)}" loading="lazy">` : '<div class="episode-still-fallback">▶</div>';
+        const number = `T${String(activeSeasonNumber).padStart(2,'0')} · EP ${String(episode.episode_number).padStart(2,'0')}`;
+        const meta = [episode.air_date || '', episode.runtime ? `${episode.runtime} min` : ''].filter(Boolean).join(' · ');
+        return `<article class="episode-card">
+          ${still}<div><p class="episode-number">${number}</p><h4 class="episode-name">${escapeHTML(episode.name || 'Episódio sem título')}</h4><p class="episode-overview">${escapeHTML(episode.overview || 'Sinopse não disponível.')}</p><p class="episode-meta">${escapeHTML(meta)}</p></div>
+          <button class="episode-toggle ${isWatched ? 'is-watched' : ''}" type="button" data-episode-number="${Number(episode.episode_number)}" aria-pressed="${isWatched}">${isWatched ? '✓ Assistido' : 'Marcar assistido'}</button>
+        </article>`;
+      }).join('');
+      const seasonButton = document.getElementById('markSeasonCompleteBtn');
+      seasonButton.disabled = watchedInSeason === episodes.length;
+      seasonButton.textContent = watchedInSeason === episodes.length ? 'Temporada concluída' : 'Concluir temporada';
+      renderSeriesProgress();
+    }
+
+    async function loadSeriesSeason(series, seasonNumber, requestToken) {
+      const thisSeasonRequest = ++seasonRequestId;
+      const container = document.getElementById('episodeList');
+      container.innerHTML = '<div class="episode-loading">Carregando episódios da temporada…</div>';
+      document.getElementById('markSeasonCompleteBtn').disabled = true;
+      try {
+        const data = await callTmdb({ action:'tv_season', tv_id:tmdbSeriesId(series), season_number:Number(seasonNumber) });
+        if (requestToken !== seriesRequestToken || thisSeasonRequest !== seasonRequestId || !currentDialogItem || tmdbSeriesId(currentDialogItem) !== tmdbSeriesId(series)) return;
+        activeSeasonNumber = Number(seasonNumber);
+        renderEpisodeList(Array.isArray(data.episodes) ? data.episodes : []);
+      } catch (error) {
+        if (requestToken !== seriesRequestToken || thisSeasonRequest !== seasonRequestId) return;
+        container.innerHTML = `<div class="episode-message">Não foi possível carregar os episódios. ${escapeHTML(error.message || '')}</div>`;
+      }
+    }
+
+    async function loadSeriesDetails(series) {
+      const token = ++seriesRequestToken;
+      seasonRequestId++;
+      currentSeriesDetails = null;
+      activeSeasonNumber = null;
+      document.getElementById('seriesSeasonSelect').innerHTML = '<option value="">Carregando temporadas…</option>';
+      document.getElementById('episodeList').innerHTML = '<div class="episode-loading">Consultando temporadas e episódios…</div>';
+      renderSeriesProgress();
+      try {
+        const data = await callTmdb({ action:'tv_details', tv_id:tmdbSeriesId(series) });
+        if (token !== seriesRequestToken || !currentDialogItem || currentDialogItem.media_type !== 'tv') return;
+        currentSeriesDetails = data;
+        const seasons = (Array.isArray(data.seasons) ? data.seasons : []).filter(season => Number(season.episode_count || 0) > 0);
+        const select = document.getElementById('seriesSeasonSelect');
+        select.innerHTML = seasons.map(season => `<option value="${Number(season.season_number)}">${escapeHTML(season.name || `Temporada ${season.season_number}`)} · ${Number(season.episode_count)} episódio(s)</option>`).join('') || '<option value="">Nenhuma temporada disponível</option>';
+        const record = seriesRecordFromItem(series, { number_of_episodes:Number(data.number_of_episodes || 0), number_of_seasons:Number(data.number_of_seasons || seasons.length) });
+        const idx = seriesItems.findIndex(item => seriesKey(item) === seriesKey(series));
+        if (idx >= 0) { seriesItems[idx] = { ...seriesItems[idx], ...record }; writeLocalSeries(seriesItems); }
+        const ratingRecord = findSeriesItem(series);
+        const slider = document.getElementById('seriesRatingSlider');
+        const ratingValue = document.getElementById('seriesRatingValue');
+        slider.value = ratingRecord?.personal_rating == null ? '5' : String(ratingRecord.personal_rating);
+        ratingValue.textContent = ratingRecord?.personal_rating == null ? 'Ainda não avaliada' : `${Number(ratingRecord.personal_rating).toFixed(1)}/10`;
+        renderSeriesProgress();
+        if (seasons.length) {
+          const preferred = seasons.find(season => Number(season.season_number) === 1) || seasons[0];
+          select.value = String(preferred.season_number);
+          await loadSeriesSeason(series, preferred.season_number, token);
+        } else {
+          document.getElementById('episodeList').innerHTML = '<div class="episode-message">Não encontramos temporadas com episódios disponíveis.</div>';
+        }
+      } catch (error) {
+        if (token !== seriesRequestToken) return;
+        document.getElementById('seriesSeasonSelect').innerHTML = '<option value="">Não foi possível carregar</option>';
+        document.getElementById('episodeList').innerHTML = `<div class="episode-message">Não foi possível carregar as temporadas. ${escapeHTML(error.message || '')}</div>`;
+      }
+    }
+
+    async function handleEpisodeToggle(episodeNumber) {
+      if (!currentDialogItem || currentDialogItem.media_type !== 'tv') return;
+      const episode = currentSeasonEpisodes.find(item => Number(item.episode_number) === Number(episodeNumber));
+      if (!episode) return;
+      const record = episodeRecordFromTmdb(currentDialogItem, { ...episode, season_number:activeSeasonNumber });
+      const existing = findEpisode(record);
+      if (existing) {
+        const result = await removeEpisodeRecord(existing);
+        showToast(result.cloud ? 'Episódio removido do seu progresso.' : 'Alteração salva neste navegador.');
+      } else {
+        await persistSeriesRecord(currentDialogItem, { status:'watching', number_of_episodes:currentSeriesDetails?.number_of_episodes ?? null, number_of_seasons:currentSeriesDetails?.number_of_seasons ?? null });
+        const result = await persistEpisodeRecords(currentDialogItem, [record]);
+        showToast(result.cloud ? 'Episódio marcado como assistido.' : 'Episódio salvo neste navegador; sincronização pendente.');
+      }
+      const series = findSeriesItem(currentDialogItem);
+      const total = Number(currentSeriesDetails?.number_of_episodes ?? series?.number_of_episodes ?? 0);
+      const watchedCount = episodeItems.filter(item => String(item.series_tmdb_id) === String(tmdbSeriesId(currentDialogItem))).length;
+      if (total > 0 && watchedCount >= total) await persistSeriesRecord(currentDialogItem, { status:'completed', number_of_episodes:total, number_of_seasons:currentSeriesDetails?.number_of_seasons ?? null });
+      renderEpisodeList(currentSeasonEpisodes);
+      renderPersonalAreas();
+    }
+
+    async function markEpisodesAsWatched(series, episodes, status = 'watching') {
+      const records = episodes.map(episode => episodeRecordFromTmdb(series, episode, new Date().toISOString()));
+      await persistSeriesRecord(series, { status, number_of_episodes:currentSeriesDetails?.number_of_episodes ?? null, number_of_seasons:currentSeriesDetails?.number_of_seasons ?? null });
+      const result = await persistEpisodeRecords(series, records);
+      const updated = seriesItems.find(item => seriesKey(item) === seriesKey(series));
+      if (updated && status === 'completed') {
+        updated.status = 'completed';
+        updated.updated_at = new Date().toISOString();
+        writeLocalSeries(seriesItems);
+        try {
+          const user = await getOrCreateGuestUser();
+          const { error } = await supabaseClient.from('user_series_progress').upsert({ ...updated, user_id:user.id }, { onConflict:'user_id,tmdb_id' });
+          if (error) throw error;
+          cloudLibraryActive = true;
+        } catch { cloudLibraryActive = false; }
+      }
+      await hydrateLibrary();
+      if (activeSeasonNumber !== null) renderEpisodeList(currentSeasonEpisodes);
+      showToast(status === 'completed' ? 'Série concluída: todos os episódios disponíveis foram marcados.' : (result.cloud ? 'Temporada concluída.' : 'Temporada salva neste navegador.'));
+    }
+
+    async function handleMarkSeasonComplete() {
+      if (!currentDialogItem || !currentSeasonEpisodes.length) return;
+      await markEpisodesAsWatched(currentDialogItem, currentSeasonEpisodes, 'watching');
+    }
+
+    async function handleMarkSeriesComplete() {
+      if (!currentDialogItem || !currentSeriesDetails) return;
+      const button = document.getElementById('markSeriesCompleteBtn');
+      button.disabled = true;
+      button.textContent = 'Carregando episódios…';
+      try {
+        const seasons = (currentSeriesDetails.seasons || []).filter(season => Number(season.season_number) >= 0 && Number(season.episode_count) > 0);
+        const allEpisodes = [];
+        for (const season of seasons) {
+          const data = await callTmdb({ action:'tv_season', tv_id:tmdbSeriesId(currentDialogItem), season_number:Number(season.season_number) });
+          for (const episode of (data.episodes || [])) allEpisodes.push({ ...episode, season_number:Number(season.season_number) });
+        }
+        if (!allEpisodes.length) throw new Error('Não há episódios disponíveis para marcar.');
+        await markEpisodesAsWatched(currentDialogItem, allEpisodes, 'completed');
+      } catch (error) {
+        showToast(error.message || 'Não foi possível concluir a série.');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Concluir série inteira';
+      }
+    }
+
+    async function handleSaveSeriesRating() {
+      if (!currentDialogItem || currentDialogItem.media_type !== 'tv') return;
+      const rating = Number(document.getElementById('seriesRatingSlider').value);
+      const result = await persistSeriesRecord(currentDialogItem, {
+        personal_rating:rating,
+        number_of_episodes:currentSeriesDetails?.number_of_episodes ?? null,
+        number_of_seasons:currentSeriesDetails?.number_of_seasons ?? null
+      });
+      document.getElementById('seriesRatingValue').textContent = `${rating.toFixed(1)}/10`;
+      document.getElementById('seriesTrackerFeedback').textContent = result.cloud ? 'Sua nota da série foi salva na sua conta.' : 'Nota salva neste navegador. A sincronização online ainda precisa ser configurada.';
+      showToast(result.cloud ? 'Nota da série salva.' : 'Nota salva neste navegador.');
+    }
+
     function updateTrackerPanel(item) {
+      const movieTracker = document.getElementById('movieTracker');
+      const seriesTracker = document.getElementById('seriesTracker');
+      if (item.media_type === 'tv') {
+        movieTracker.hidden = true;
+        seriesTracker.hidden = false;
+        loadSeriesDetails(item);
+        return;
+      }
+      movieTracker.hidden = false;
+      seriesTracker.hidden = true;
       const existing = findLibraryItem(item);
       const markButton = document.getElementById('markWatchedBtn');
       const removeButton = document.getElementById('removeWatchedBtn');
@@ -867,7 +1328,7 @@
         ratingValue.textContent = hasRating ? `${Number(existing.personal_rating).toFixed(1)}/10` : 'Escolha de 0 a 10';
         dateInput.value = localDateInputValue(existing.watched_at);
         saveButton.textContent = hasRating ? 'Atualizar avaliação' : 'Salvar avaliação';
-        feedback.textContent = hasRating ? `Sua nota está registrada. Assistido em ${formatWatchedDate(existing.watched_at)}.` : `Título registrado em ${formatWatchedDate(existing.watched_at)}. Você pode adicionar uma nota agora.`;
+        feedback.textContent = hasRating ? `Sua nota está registrada. Assistido em ${formatWatchedDate(existing.watched_at)}.` : `Filme registrado em ${formatWatchedDate(existing.watched_at)}. Você pode adicionar uma nota agora.`;
       } else {
         slider.value = '5';
         ratingValue.textContent = 'Escolha de 0 a 10';
@@ -946,14 +1407,40 @@
         const card = event.target.closest('[data-library-index]');
         if (card) { event.preventDefault(); openCatalogDialog(filteredLibraryItems[Number(card.dataset.libraryIndex)]); }
       });
+      function openDiaryEntry(card) {
+        const map = JSON.parse(document.getElementById('diaryResults').dataset.diaryMap || '[]');
+        const entry = map[Number(card.dataset.diaryIndex)];
+        if (!entry) return;
+        if (entry.kind === 'movie') {
+          const movie = libraryItems.find(item => String(item.tmdb_id ?? item.id) === String(entry.id));
+          if (movie) openCatalogDialog(movie);
+        } else {
+          const episode = episodeItems.find(item => episodeKey(item) === entry.id);
+          const series = episode && seriesItems.find(item => String(item.tmdb_id ?? item.id) === String(episode.series_tmdb_id));
+          if (series) openCatalogDialog({ ...series, id:series.tmdb_id, media_type:'tv' });
+        }
+      }
       document.getElementById('diaryResults').addEventListener('click', event => {
         const card = event.target.closest('[data-diary-index]');
-        if (card) openCatalogDialog(libraryItems[Number(card.dataset.diaryIndex)]);
+        if (card) openDiaryEntry(card);
       });
       document.getElementById('diaryResults').addEventListener('keydown', event => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
         const card = event.target.closest('[data-diary-index]');
-        if (card) { event.preventDefault(); openCatalogDialog(libraryItems[Number(card.dataset.diaryIndex)]); }
+        if (card) { event.preventDefault(); openDiaryEntry(card); }
+      });
+      document.getElementById('seriesSeasonSelect').addEventListener('change', event => {
+        if (currentDialogItem && event.target.value !== '') loadSeriesSeason(currentDialogItem, Number(event.target.value), seriesRequestToken);
+      });
+      document.getElementById('episodeList').addEventListener('click', event => {
+        const button = event.target.closest('[data-episode-number]');
+        if (button) handleEpisodeToggle(Number(button.dataset.episodeNumber));
+      });
+      document.getElementById('markSeasonCompleteBtn').addEventListener('click', handleMarkSeasonComplete);
+      document.getElementById('markSeriesCompleteBtn').addEventListener('click', handleMarkSeriesComplete);
+      document.getElementById('saveSeriesRatingBtn').addEventListener('click', handleSaveSeriesRating);
+      document.getElementById('seriesRatingSlider').addEventListener('input', event => {
+        document.getElementById('seriesRatingValue').textContent = `${Number(event.target.value).toFixed(1)}/10`;
       });
     }
 
@@ -1290,8 +1777,8 @@
       backdropEl.style.backgroundImage = backdrop
         ? `linear-gradient(0deg, var(--surface) 0%, rgba(0,0,0,.08) 100%), url("${backdrop}")`
         : '';
-      updateTrackerPanel(item);
       catalogDialog.showModal();
+      updateTrackerPanel(item);
     }
 
     catalogResults.addEventListener('click', event => {

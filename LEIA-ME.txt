@@ -1,28 +1,33 @@
-# Meu Cinema V1.6 — Login com Google
+# Meu Cinema V1.7 — Remover da biblioteca sem contar como assistido
 
 ## Arquivo do site
 Envie `index.html` para a raiz do repositório GitHub Pages, substituindo o arquivo anterior.
 
 ## O que mudou
-- Login com Google no cabeçalho, com estado de conta conectada e opção de sair.
-- Autenticação feita pelo Supabase (o projeto já usa Supabase para biblioteca e progresso).
-- Tentativa de vincular a conta Google à sessão anônima atual para manter o mesmo usuário e seus registros.
-- Se o Google já pertencer a outra conta Supabase, importa filmes, séries e episódios do visitante sem substituir itens já existentes nessa conta.
-- Sessão persistente com PKCE e sincronização da biblioteca, avaliações e progresso.
-- Estado local de contas isolado para evitar misturar dados depois de sair ou trocar de conta.
-- Layout do botão responsivo para desktop e celular.
+- Mantida a ação `Remover da biblioteca` para filmes.
+- Adicionada a mesma ação para séries acompanhadas.
+- A remoção de um filme apaga seu registro de assistido e sua avaliação pessoal.
+- A remoção de uma série apaga seu progresso, todos os episódios registrados e as notas individuais.
+- Após a remoção, os registros deixam de aparecer na Biblioteca e no Diário e deixam de entrar nas estatísticas e retrospectivas.
+- A remoção exige confirmação e é independente de `Marcar como assistido`.
+- A exclusão na nuvem é executada antes de atualizar os dados locais; em caso de falha de sincronização, os dados locais não são removidos.
+- O cabeçalho da área de séries foi ajustado para desktop e celular.
 
-## Configuração obrigatória no Supabase e Google Cloud
-1. No Supabase, abra Authentication → Sign In / Providers → Google e ative o provedor.
-2. No Google Cloud Console, crie um OAuth Client ID do tipo Web application.
-3. Em Authorized JavaScript origins, informe a origem do site (por exemplo `https://meucinema.github.io`).
-4. Em Authorized redirect URIs, informe exatamente o callback exibido pelo Supabase. Para este projeto, normalmente será `https://xnwppgytliifbanugvfn.supabase.co/auth/v1/callback`; confirme o valor na tela do provedor Google do Supabase.
-5. Copie o Client ID e o Client Secret do Google para os campos correspondentes do provedor Google no Supabase. Nunca coloque o Client Secret no HTML.
-6. Em Authentication → URL Configuration → Redirect URLs, autorize o endereço completo do site publicado. O código usa a URL atual do arquivo/página para retornar após o login.
-7. Para manter o mesmo `user_id` da sessão visitante, habilite Anonymous Sign-Ins e Manual Identity Linking no Supabase. Caso o e-mail Google já esteja associado a uma conta Supabase, a atualização importa apenas os itens ainda ausentes na conta de destino.
+## Atenção sobre a ação
+A remoção é uma exclusão dos registros de visualização, não apenas um filtro visual. Para séries, isso inclui episódios, datas e notas. Depois de confirmar, esses registros deixam de compor também o histórico anual e as retrospectivas. O catálogo TMDB permanece intacto; apenas os dados pessoais do usuário são removidos.
 
 ## Banco de dados
-A V1.6 não exige uma tabela nova para autenticação. Ela utiliza as tabelas existentes `user_library`, `user_series_progress` e `user_episode_progress`, com as políticas RLS que limitam os registros ao `auth.uid()`. Para usar todas as funcionalidades de notas por episódio, o banco deve estar na configuração V1.5 (incluindo a coluna `personal_rating` de `user_episode_progress`). Não execute novamente scripts que removem ou recriam dados; aplique apenas a migração V1.5 aditiva caso ainda não tenha aplicado.
+Nenhuma tabela, coluna, função ou política RLS nova é necessária. A V1.7 usa as tabelas já existentes:
+- `user_library` para filmes;
+- `user_series_progress` para o registro da série;
+- `user_episode_progress` para episódios e avaliações.
 
-## Importante
-O botão só concluirá o login depois que o provedor Google for configurado no Google Cloud e no Supabase. O Client Secret fica apenas no painel do Supabase. A chave publishable existente pode permanecer no frontend.
+A operação é feita pelo usuário autenticado no Supabase e respeita as políticas RLS existentes. Mantenha as políticas de `DELETE` para o papel `authenticated` nas três tabelas. Não execute novamente scripts de configuração que possam recriar ou migrar dados.
+
+## Publicação
+1. Baixe `Meu-Cinema-V1.7-projeto.zip`.
+2. Extraia o conteúdo.
+3. No GitHub, abra o repositório do Meu Cinema.
+4. Substitua o `index.html` pelo arquivo incluído no pacote.
+5. Faça o commit e aguarde a publicação do GitHub Pages.
+6. Abra o site e teste a remoção de um filme e de uma série que tenham registros de visualização.

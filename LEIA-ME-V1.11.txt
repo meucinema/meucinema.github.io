@@ -1,0 +1,54 @@
+MEU CINEMA V1.11 — MEU ANO / HISTÓRICO ANUAL
+
+O QUE MUDA
+- A antiga aba Diário foi substituída por Meu ano.
+- O primeiro ciclo anual começa em 2027.
+- É possível navegar entre anos com as setas ou o seletor de ano. Os anos anteriores continuam disponíveis e nunca são apagados quando um novo ciclo começa.
+- Cada ano mostra seus próprios filmes diferentes, sessões de filmes (incluindo reassistidas), séries com episódios vistos, sessões de episódios, tempo assistido e dias ativos.
+- O histórico anual é separado do estado atual da biblioteca: a biblioteca guarda os títulos e o progresso atual; a tabela watch_sessions guarda cada experiência com sua data/hora.
+- Marcar um filme como assistido registra uma sessão com data/hora automática. Registrar o mesmo filme novamente cria outra sessão no ano correspondente sem duplicar o título na biblioteca.
+- Marcar um episódio cria uma sessão individual e sua data/hora automática.
+- O Perfil passa a exibir os indicadores do ciclo atual, enquanto Meu ano permite consultar cada ciclo separadamente.
+- O login Google e a importação da sessão visitante para uma conta Google existente também levam as sessões anuais, sem misturar os registros de outras contas no mesmo navegador.
+
+INSTALAÇÃO
+1) SUPABASE — MIGRAÇÃO DO HISTÓRICO ANUAL
+   - Abra o projeto Supabase do Meu Cinema.
+   - Entre em SQL Editor > New query.
+   - Abra supabase-watch-sessions-v1.11.sql, copie todo o conteúdo, cole e clique em Run.
+   - A migração cria public.watch_sessions e importa uma sessão para cada filme/episódio que já estava salvo nas tabelas anteriores.
+   - O backfill é idempotente: pode ser executado novamente sem duplicar os registros antigos.
+   - A migração não apaga nem altera user_library, user_series_progress ou user_episode_progress.
+
+2) GITHUB PAGES — PUBLICAR O SITE
+   - Renomeie Meu-Cinema-V1.11.html para index.html.
+   - Substitua o index.html atual no repositório GitHub do Meu Cinema.
+   - Aguarde o GitHub Pages publicar e abra o site novamente.
+
+3) CONTA / SINCRONIZAÇÃO
+   - Mantenha o login anônimo do Supabase ativado para o uso como visitante.
+   - Para sincronizar entre dispositivos, entre com Google após configurar o provedor no Supabase.
+   - A função tmdb-search atual não precisa ser atualizada nesta versão.
+
+REGRAS DOS NÚMEROS
+- O ano de cada sessão é determinado automaticamente por watched_at, usando a data local do navegador.
+- Filmes diferentes conta IDs únicos de filmes dentro do ano; sessões de filmes contam também reassistidas.
+- Séries acompanhadas conta séries com pelo menos um episódio registrado naquele ano.
+- Episódios vistos conta sessões individuais de episódios no ano.
+- Horas são calculadas pela soma dos runtimes conhecidos do TMDB. Durações ausentes não são estimadas e não entram na soma.
+- Dias ativos conta datas locais distintas com pelo menos uma sessão.
+- O Perfil mostra o ciclo atual; anos passados ficam separados na página Meu ano.
+
+DADOS DE VERSÕES ANTERIORES
+- As versões anteriores guardavam apenas a data de referência mais recente por filme/episódio. A migração importa essa data como uma sessão inicial.
+- Reassistidas antigas que não foram registradas separadamente nas versões anteriores não podem ser reconstruídas retroativamente.
+- A partir da V1.11, cada novo registro de filme ou episódio recebe sua própria sessão anual.
+- Remover um filme/série da biblioteca também remove as sessões associadas, conforme a regra escolhida para remoção definitiva.
+- A primeira temporada anual começa em 2027. Registros anteriores a 2027 permanecem armazenados, mas não aparecem como parte dos ciclos anuais iniciados em 2027.
+
+VALIDAÇÃO
+- JavaScript embutido validado com Node.js.
+- IDs HTML verificados sem duplicações.
+- Navegação validada: Início, Explorar, Biblioteca, Meu ano e Perfil.
+- Pacote ZIP testado quanto à integridade.
+- A sincronização em produção depende de executar a migração no Supabase e publicar o HTML no GitHub Pages.

@@ -1,0 +1,50 @@
+MEU CINEMA V1.12 — CONQUISTAS ANUAIS E IMAGENS DO PERFIL
+
+O QUE MUDA
+- Adiciona 20 medalhas anuais em cinco categorias: filmes, séries, episódios, tempo de tela e constância.
+- Adiciona três conquistas secretas, liberadas ao registrar uma reassistida, três filmes no mesmo dia ou cinco episódios no mesmo dia.
+- As conquistas são recalculadas conforme o ano selecionado em Meu ano. Cada ano mantém seu próprio progresso, sem misturar os ciclos.
+- As medalhas são derivadas do histórico de sessões: não existe tabela extra de conquistas nem tarefa manual para resgatar medalhas.
+- O tempo de tela usa apenas durações conhecidas do TMDB; duração ausente não é estimada.
+- O Perfil agora aceita foto de perfil e imagem de capa selecionadas pela galeria/arquivos do celular ou computador.
+- As imagens são redimensionadas e convertidas para WebP quando o navegador oferece suporte (com PNG/JPEG como alternativa). O perfil público exibe as imagens, mas a biblioteca, as datas e o histórico anual continuam privados.
+- O cabeçalho mantém a identidade visual do Meu Cinema e permite usar uma imagem própria como capa.
+
+INSTALAÇÃO
+1) GITHUB PAGES
+   - Renomeie Meu-Cinema-V1.12.html para index.html.
+   - Substitua o index.html atual do repositório GitHub do Meu Cinema.
+   - As funções de catálogo/TMDB e o histórico anual continuam usando a configuração já existente.
+
+2) SUPABASE — IMAGENS DE PERFIL
+   - Abra Supabase > SQL Editor > New query.
+   - Execute supabase-profile-media-v1.12.sql.
+   - A migração cria/atualiza a tabela user_profiles, adiciona os campos cover_url/avatar_path/cover_path e configura o bucket profile-media.
+   - O bucket usa URLs públicas para exibir imagens de perfis públicos; escolha imagens que você aceita compartilhar. Upload e remoção ficam restritos à pasta do próprio usuário.
+   - O limite de arquivo no bucket é 5 MB; o site redimensiona as imagens antes do envio.
+
+3) HISTÓRICO ANUAL
+   - Se ainda não executou a migração anual da V1.11, execute também supabase-watch-sessions-v1.11.sql.
+   - Se já a executou, não é necessário repeti-la para esta atualização.
+   - Mantenha o login anônimo do Supabase ativado para uso como visitante e configure Google OAuth para sincronização contínua da conta.
+
+COMO AS CONQUISTAS CONTAM
+- Filmes: títulos diferentes registrados no ano. Reassistidas não aumentam esse contador, mas contam para o tempo assistido e podem liberar a conquista secreta.
+- Séries: séries diferentes com ao menos um episódio registrado no ano.
+- Episódios: sessões de episódios registradas no ano.
+- Tempo: soma dos runtimes conhecidos dos filmes e episódios do ano.
+- Constância: quantidade de dias locais distintos com pelo menos uma sessão.
+- As conquistas secretas são: reassistir a um filme, registrar três sessões de filmes no mesmo dia e registrar cinco episódios no mesmo dia.
+- Como as medalhas derivam das sessões, a remoção definitiva de um título da biblioteca (que também remove suas sessões, conforme a regra atual) pode recalcular e retirar uma medalha que dependia daquele registro.
+
+IMAGENS DO PERFIL
+- Em Perfil > Editar perfil, use Escolher foto ou Escolher capa para abrir a galeria/arquivos.
+- A foto aparece em formato circular; a capa ocupa a faixa horizontal superior.
+- Remover foto volta ao avatar Google, quando disponível, ou à inicial do nome. Remover capa restaura o cabeçalho original.
+- As imagens escolhidas são salvas no Supabase Storage. O bucket usa URLs públicas para exibição; não envie imagens que você não aceitaria compartilhar. Para que fiquem disponíveis em outros dispositivos, a pessoa precisa ter uma sessão Supabase ativa.
+- A atualização não utiliza Firebase Storage nem exige mudar a Edge Function tmdb-search.
+
+VALIDAÇÃO E LIMITES
+- JavaScript embutido: validar com Node.js antes da publicação.
+- HTML: IDs devem ser únicos; os controles de seleção de imagens não devem submeter o formulário por engano.
+- A integração com Supabase Storage precisa ser confirmada no projeto real depois de executar a migração; este pacote não executa upload no banco do usuário.

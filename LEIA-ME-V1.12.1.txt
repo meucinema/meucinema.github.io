@@ -1,0 +1,25 @@
+MEU CINEMA V1.12.1 — CORREÇÃO DE EXIBIÇÃO DA FOTO DE PERFIL
+
+O QUE FOI CORRIGIDO
+- Corrigido o redimensionamento das imagens antes do envio ao Supabase Storage.
+- A versão anterior reduzia o tamanho do canvas, mas desenhava a imagem nas dimensões originais. Em fotos grandes, isso cortava a parte superior/esquerda da imagem.
+- Agora a imagem inteira é escalada proporcionalmente para o canvas; a foto não é cortada durante a conversão.
+- Prévia e avatar usam o mesmo enquadramento central.
+- A capa também passa a ser redimensionada sem corte no processamento. O recorte visual horizontal da capa continua sendo feito pelo enquadramento do cabeçalho.
+
+INSTALAÇÃO
+1) Substitua o index.html do GitHub Pages pelo arquivo Meu-Cinema-V1.12.1.html renomeado para index.html.
+2) Publique/aguarde o GitHub Pages e recarregue o site.
+3) Abra Perfil > Editar perfil e selecione novamente a foto. A imagem antiga já armazenada no Supabase foi gravada com o recorte anterior e não pode ser recuperada automaticamente; selecionar e salvar a foto original novamente corrige o avatar.
+
+SUPABASE / SQL
+- Esta correção não altera banco de dados, tabelas, políticas ou bucket.
+- NÃO é necessário executar nenhum SQL novamente se as migrações V1.11 e V1.12 já foram executadas.
+- Se o SQL de imagens V1.12 ainda não foi executado, use supabase-profile-media-v1.12.sql.
+- Se o histórico anual V1.11 ainda não foi migrado, use supabase-watch-sessions-v1.11.sql uma única vez.
+
+VALIDAÇÃO
+- Script JavaScript extraído e validado com Node.js --check.
+- Verificado que o redimensionamento desenha a fonte nas dimensões efetivas do canvas, preservando proporção.
+- Verificados os seletores de foto/capa e as regras de enquadramento central no avatar e na prévia.
+- Não foi executado upload real no projeto Supabase do usuário.

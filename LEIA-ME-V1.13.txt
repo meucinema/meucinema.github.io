@@ -1,0 +1,60 @@
+MEU CINEMA V1.13 — MEU CINEMA REPLAY
+
+O QUE ESTA VERSÃO ENTREGA
+- Cria a experiência anual em tela cheia “Meu Cinema Replay”, com narrativa em slides, animações, barra de progresso, navegação por botões, teclado e gesto lateral no celular.
+- Mostra dados pessoais do ano: filmes diferentes, sessões, séries, episódios, tempo com duração conhecida, dias ativos, mês e dia da semana mais movimentados, gêneros, países, décadas, avaliações e conquistas.
+- Mostra destaques de filmes e séries com base nas notas registradas naquele ano.
+- Gera um resumo vertical PNG (1080 × 1350) para compartilhar pelo menu nativo do aparelho ou salvar no dispositivo.
+- Disponibiliza o Replay de 1º a 7 de janeiro, inclusive, pelo horário de Brasília (America/Sao_Paulo). Em 8 de janeiro, a chamada especial termina; a retrospectiva continua no arquivo anual.
+- A primeira retrospectiva de ciclo completo será a de 2027, com abertura entre 1º e 7 de janeiro de 2028.
+- Permite pré-visualizar a experiência com ?replayPreview=2027. A prévia não é uma retrospectiva oficial e usa somente os registros reais no navegador/conta.
+
+DADOS E PRIVACIDADE
+- O histórico de sessões continua em public.watch_sessions, com uma linha para cada experiência de filme ou episódio.
+- A V1.13 acrescenta metadados de gênero, país de origem, ano de lançamento e idioma original à sessão.
+- Cada alteração de nota passa a gerar um evento em public.user_rating_events, com data/hora. A retrospectiva considera a última avaliação registrada de cada item dentro do ano; avaliações removidas não entram na média.
+- O resumo calculado é guardado por usuário/ano em public.yearly_replays. O conteúdo é privado e protegido por RLS.
+- A retrospectiva é calculada quando o próprio usuário a abre e o snapshot é atualizado. Não é necessário cron, automação externa ou rotina manual na virada do ano.
+- As políticas RLS restringem sessões, avaliações e snapshots ao usuário autenticado correspondente.
+- Durações ausentes não são estimadas. O Replay informa quantas sessões tinham duração disponível.
+- Os metadados detalhados passam a ser anexados às sessões criadas após a instalação da V1.13. Sessões antigas que já existiam sem gênero/país não recebem esses dados retroativamente nesta versão.
+- Avaliações que já existiam antes da V1.13 não têm uma data histórica confiável. Elas não são atribuídas artificialmente a um ano; novas avaliações e alterações passam a ser datadas a partir da instalação.
+
+INSTALAÇÃO — FAÇA NESTA ORDEM
+
+1) CONFIRA AS MIGRAÇÕES ANTERIORES
+- V1.11 (supabase-watch-sessions-v1.11.sql): necessária para criar public.watch_sessions. Se já executou e a aba Meu ano já funciona com histórico sincronizado, não precisa executar novamente. Caso contrário, execute primeiro.
+- V1.12 (supabase-profile-media-v1.12.sql): execute apenas se ainda não configurou o armazenamento de foto de perfil/capa da V1.12.
+
+2) SUPABASE — NOVA MIGRAÇÃO V1.13
+- Abra Supabase > SQL Editor > New query.
+- Abra supabase-replay-v1.13.sql, copie o conteúdo e execute.
+- Esta migração depende da tabela watch_sessions da V1.11. Ela é aditiva e não apaga biblioteca, sessões ou perfil existentes.
+- Pode ser executada novamente se precisar, pois usa CREATE/ALTER IF NOT EXISTS e recria as políticas com nomes definidos.
+
+3) SUPABASE — ATUALIZE A EDGE FUNCTION TMDB
+- Abra Supabase > Edge Functions > tmdb-search.
+- Substitua o código pelo conteúdo de tmdb-search-index-v1.13.ts e publique/deploy.
+- Mantenha o Secret TMDB_READ_ACCESS_TOKEN já configurado. Não coloque o token no HTML.
+- A atualização acrescenta detalhes de gêneros e países para os registros de filmes/séries.
+
+4) GITHUB PAGES — PUBLIQUE O SITE
+- Renomeie Meu-Cinema-V1.13.html para index.html.
+- Substitua o index.html atual no repositório GitHub do Meu Cinema.
+- Não precisa alterar a URL do site nem as configurações de login Google.
+
+5) TESTE DE PRÉVIA
+- Abra o site com ?replayPreview=2027 no final da URL. Exemplo: https://meucinema.github.io/meu-cinema/?replayPreview=2027
+- A prévia só é exibida se houver registros no navegador/conta; não são inseridos dados fictícios.
+- Para testar a janela real sem alterar relógio do aparelho, use somente esse modo de prévia.
+
+CALENDÁRIO
+- Ciclo de 2027: sessões registradas de 1º de janeiro a 31 de dezembro de 2027.
+- Lançamento: 1º de janeiro de 2028, 00:00 (horário de Brasília).
+- Janela especial: 1º a 7 de janeiro de 2028, inclusive.
+- A partir de 8 de janeiro: o destaque de estreia desaparece; a retrospectiva segue disponível no arquivo anual em Meu ano. Selecione o ano desejado para abrir o Replay arquivado.
+
+OBSERVAÇÕES
+- A V1.13 não foi conectada ao projeto Supabase real nesta etapa; a publicação da Edge Function e a execução do SQL devem ser confirmadas no seu painel.
+- O SQL V1.13 é necessário para sincronizar avaliações datadas e snapshots. Sem ele, os registros locais podem ser calculados, mas não terão persistência dessas duas novas estruturas na nuvem.
+- Se o usuário registrar atividade como visitante, mantenha a autenticação anônima do Supabase ativada conforme a configuração anterior.

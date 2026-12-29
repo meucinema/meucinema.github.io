@@ -1,0 +1,32 @@
+MEU CINEMA V1.14.1 — REPLAY STORIES
+
+O QUE MUDA
+- Redesign visual do Meu Cinema Replay para uma experiência vertical em formato Stories.
+- Cada capítulo ocupa uma tela imersiva, com fundos cinematográficos próprios, paletas variáveis, textura sutil e grandes destaques tipográficos.
+- Animações individuais de entrada, números, pôsteres, barras e conquistas.
+- Navegação por toque nas laterais, botões, teclado e gesto de deslizar no celular.
+- Barra segmentada de progresso no topo, contador discreto e controles inferiores adaptados a celular.
+- Pôsteres em composição sobreposta, cartões de destaque maiores e estatísticas com hierarquia visual mais forte.
+- Adiciona botão “Compartilhar este story” em cada tela, gerando uma arte vertical PNG 1080 × 1920 com os dados da tela atual.
+- Mantém o compartilhamento do resumo PNG final, os dados reais por usuário, a janela anual e o arquivo de retrospectivas.
+- Mantém a seção Onde assistir da V1.14 e todos os recursos anteriores.
+
+INSTALAÇÃO
+1) GitHub Pages
+   - Substitua o index.html atual pelo index.html deste pacote (ou renomeie Meu-Cinema-V1.14.1.html para index.html).
+2) Supabase Edge Function
+   - Não há alteração na Edge Function nesta versão. Mantenha a tmdb-search V1.14 já publicada para a disponibilidade dos streamings.
+3) SQL
+   - Não há migração SQL nova. Mantenha as migrações V1.11 e V1.13 já executadas, assim como a V1.12 caso use fotos/capas de perfil.
+
+COMO USAR
+- Abra Meu ano e escolha uma retrospectiva disponível ou o modo de prévia.
+- Toque no lado direito para avançar e no esquerdo para voltar.
+- No celular, também é possível deslizar horizontalmente.
+- Use o botão inferior para avançar e o botão superior para fechar.
+- Use o ícone ↗ para compartilhar uma arte do story atual; no último slide, também é possível compartilhar o resumo geral.
+
+ACESSIBILIDADE E LIMITES
+- Mantém navegação por teclado (setas e Escape).
+- Respeita prefers-reduced-motion, reduzindo as animações quando o aparelho solicita.
+- Não adiciona dados fictícios à conta, não altera estatísticas e não modifica o Supabase.

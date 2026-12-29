@@ -1,0 +1,41 @@
+MEU CINEMA V1.14 — DISPONIBILIDADE DE STREAMING
+
+O QUE MUDA
+- O modal de detalhes de filmes e séries agora consulta onde o título está disponível no Brasil (BR).
+- Exibe logos e nomes dos provedores retornados pelo TMDB/JustWatch.
+- Separa as modalidades: incluído na assinatura (flatrate), grátis, grátis com anúncios, aluguel e compra.
+- Quando há um link regional retornado pelo TMDB, oferece “Ver opções no TMDB”. A API não garante deep links diretos para cada serviço.
+- Quando não há disponibilidade cadastrada para o Brasil, informa isso sem inventar plataformas.
+- Em falha de rede, mostra opção de tentar novamente.
+- Cache local do navegador por 12 horas e cache em memória na Edge Function por 6 horas para reduzir consultas repetidas.
+- A seção aparece no mesmo modal usado em Início, Explorar e Biblioteca.
+
+DADOS E ATRIBUIÇÃO
+- Fonte de disponibilidade: JustWatch, disponibilizada pela API do TMDB.
+- A interface exibe a atribuição “Disponibilidade fornecida por JustWatch, via TMDB”.
+- Mantém o aviso de que Meu Cinema não é endossado nem certificado pelo TMDB.
+- A disponibilidade é consultada para o Brasil (BR); catálogos podem mudar e a informação pode ter defasagem.
+
+INSTALAÇÃO
+1) GitHub Pages
+   - Substitua o index.html atual pelo index.html deste pacote (ou renomeie Meu-Cinema-V1.14.html para index.html).
+
+2) Supabase Edge Function
+   - Abra Supabase > Edge Functions > tmdb-search.
+   - Substitua o código pelo arquivo tmdb-search-index-v1.14.ts e publique/deploy.
+   - Preserve o Secret TMDB_READ_ACCESS_TOKEN já existente no Supabase. Nunca coloque esse token no HTML.
+
+3) SQL
+   - Esta versão não exige uma nova migração SQL.
+   - Mantém a dependência das migrações anteriores já exigidas pelas versões instaladas (ex.: watch_sessions V1.11 e replay V1.13).
+
+TESTE
+- Publique a Edge Function antes de testar o site.
+- Abra um filme ou uma série pelo catálogo e confira a seção “Onde assistir”.
+- Teste também títulos conhecidos por não terem ofertas no Brasil, para conferir o estado vazio.
+- O primeiro acesso consulta o TMDB; acessos seguintes podem usar o cache durante 12 horas.
+
+LIMITES
+- O TMDB/JustWatch retorna provedores disponíveis por país e modalidade, não garante que cada resultado tenha link direto para abrir o título dentro do app de streaming.
+- Os logos são carregados do CDN de imagens do TMDB usando logo_path retornado pela API.
+- A integração foi validada estaticamente e com respostas simuladas; é necessário testar chamadas reais depois do deploy no projeto Supabase do usuário.

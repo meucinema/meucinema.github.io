@@ -1,0 +1,37 @@
+MEU CINEMA V1.15.1 — CORREÇÃO DA REGRA DE LOCAL DE EXIBIÇÃO
+
+O QUE MUDA
+- A pergunta “Onde você assistiu?” aparece somente ao registrar uma sessão de filme cujo ano de lançamento, informado pelo TMDB, seja igual ao ano da sessão no fuso America/Sao_Paulo.
+- A regra muda automaticamente a cada ano: em 2027, somente lançamentos de 2027; em 2028, somente lançamentos de 2028; e assim sucessivamente.
+- Séries e episódios nunca exibem a pergunta e nunca recebem Cinema/Em casa.
+- Filmes de anos anteriores ou posteriores continuam podendo ser registrados normalmente, sem pergunta de local e sem serem classificados automaticamente como “Em casa”.
+- Sessões repetidas são avaliadas individualmente. O mesmo filme pode ter uma sessão Cinema e outra Em casa se for elegível naquele ano.
+- As estatísticas de Cinema/Em casa em Meu ano e no Replay consideram somente sessões de filmes elegíveis, lançados no mesmo ano da sessão.
+- As cinco medalhas de Cinema consideram apenas títulos elegíveis com ao menos uma sessão marcada como Cinema.
+- O cálculo continua separado por usuário e por ano.
+
+DADOS ANTIGOS
+- A migração V1.15.1 limpa watch_place de todos os episódios e de filmes em que o ano de lançamento não corresponde ao ano da sessão.
+- Sessões antigas sem informação confiável permanecem com local NULL; o sistema não presume que foram em casa.
+- Os registros de filmes, séries, episódios, notas, pôsteres e sessões não são apagados.
+
+INSTALAÇÃO
+1) SUPABASE
+- Execute supabase-watch-place-v1.15.1.sql.
+- A migração depende da tabela watch_sessions (V1.11). Ela cria a coluna watch_place se ainda não existir e aplica a regra corrigida; portanto, substitui a migração SQL anterior V1.15.
+- Não precisa executar novamente os SQLs V1.11 ou V1.13 se já foram aplicados.
+
+2) GITHUB PAGES
+- Substitua o index.html pelo arquivo index.html deste pacote (ou renomeie Meu-Cinema-V1.15.1.html para index.html).
+
+3) EDGE FUNCTION
+- Não há alteração na Edge Function. Mantenha tmdb-search V1.14 publicada para os provedores de streaming.
+
+VALIDAÇÃO MANUAL RECOMENDADA
+- Em 2027, abra um filme com release_date em 2027: a pergunta deve aparecer.
+- Abra um filme lançado em 2026 ou antes: deve registrar sem perguntar local.
+- Abra uma série e marque um episódio: não deve perguntar local.
+- No Replay/Meu ano, as estatísticas Cinema/Em casa devem considerar somente filmes lançados no mesmo ano da sessão.
+
+NOTA SOBRE A ELEGIBILIDADE
+- A regra utiliza o ano de lançamento (release_date) retornado pelo TMDB e a data real da sessão no horário de Brasília. Não tenta inferir relançamentos especiais em cinemas quando o ano de lançamento original é diferente.

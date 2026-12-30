@@ -1,0 +1,35 @@
+MEU CINEMA V1.15.2 — REASSISTIR FILMES E EPISÓDIOS
+
+O QUE MUDA
+- Filmes já permitiam registrar novas sessões pelo botão “Registrar nova sessão”; esse comportamento foi preservado.
+- Episódios já assistidos agora exibem o botão “Registrar nova sessão”.
+- Cada repetição de episódio cria uma nova linha em public.watch_sessions, com client_key e watched_at próprios.
+- A tabela user_episode_progress continua mantendo somente um registro de progresso por episódio/série/temporada. Reassistir não duplica o episódio na lista nem infla o progresso da série.
+- O registro de progresso passa a refletir a data da sessão mais recente do episódio.
+- Cada episódio mostra quantas sessões foram registradas.
+- Sessões repetidas entram nas estatísticas anuais, no tempo assistido, nos dias ativos e nas conquistas baseadas em sessões.
+- As avaliações continuam associadas ao episódio, não são duplicadas quando ele é reassistido.
+- A opção de remover o episódio do progresso mantém o comportamento anterior: remove a sessão mais recente e o registro atual do progresso; sessões anteriores permanecem no histórico.
+
+INSTALAÇÃO
+1) GitHub Pages
+- Substitua o index.html atual pelo index.html deste pacote (ou renomeie Meu-Cinema-V1.15.2.html para index.html).
+
+2) Supabase
+- Não há migração SQL nova.
+- Não há alteração na Edge Function TMDB/streaming.
+- O recurso utiliza public.watch_sessions, criada pela migração V1.11. Portanto, essa migração precisa já estar instalada. Mantenha as demais migrações anteriores que o site já utiliza.
+
+COMO USAR
+FILMES
+- Abra um filme já registrado na biblioteca. O botão estará como “Registrar nova sessão”. Cada clique registra uma nova experiência, sem duplicar o título na biblioteca.
+
+EPISÓDIOS
+- Abra uma série e a temporada desejada.
+- Em um episódio já marcado como assistido, use “Registrar nova sessão”.
+- O contador de sessões do episódio aumenta, e o histórico anual registra a nova data/hora.
+
+REGRAS
+- Reassistir um filme ou episódio cria nova sessão.
+- A quantidade de filmes diferentes e o progresso de episódios continuam contando títulos/episódios únicos, não reproduções.
+- As sessões repetidas são consideradas nas métricas que medem sessões, tempo e atividade.

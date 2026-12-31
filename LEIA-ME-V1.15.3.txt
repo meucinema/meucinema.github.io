@@ -1,0 +1,28 @@
+MEU CINEMA V1.15.3 — AVALIAÇÕES REMASTERIZADAS
+
+O QUE MUDA
+- Substitui o seletor nativo de notas dos episódios por um painel visual próprio.
+- Unifica a experiência de avaliação de filmes e episódios com um controle deslizante premium, nota em destaque e botões alinhados à identidade visual do Meu Cinema.
+- Mantém a escala de 0 a 10 em incrementos de 0,5.
+- Permite remover a nota de um episódio sem apagar o episódio assistido ou suas sessões.
+- Exige uma escolha explícita antes de salvar uma nova avaliação, evitando salvar acidentalmente a nota de referência do controle.
+- Mantém as avaliações já salvas, médias das séries, histórico de alterações de notas e retrospectivas.
+
+INSTALAÇÃO
+1) GitHub Pages
+- Substitua o index.html atual por este index.html (ou renomeie Meu-Cinema-V1.15.3.html para index.html).
+2) Supabase
+- Não há migração SQL nova.
+3) Edge Function
+- Não há alteração na Edge Function. Mantenha tmdb-search V1.14 já publicada.
+
+TESTES RECOMENDADOS
+- Abrir um filme já assistido, ajustar a nota e salvar.
+- Abrir um episódio já assistido, ajustar a nota e salvar.
+- Testar notas 0,0; 0,5; 5,0; 9,5 e 10,0.
+- Remover uma nota de episódio e conferir a atualização da média da série.
+- Abrir em celular e desktop para conferir o controle deslizante.
+
+IMPORTANTE
+- Esta versão altera a interface e a interação de avaliação. Não modifica a estrutura de dados nem apaga avaliações existentes.
+- Não execute SQL novamente para esta atualização.
